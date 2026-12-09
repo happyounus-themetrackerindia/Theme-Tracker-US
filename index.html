@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Theme & Sub-Theme Momentum Tracker</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-sub: #0d1320;
+      --surface-stock: #0a0f1a;
+      --hover: #192338;
+      --border: #1f2a40;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--accent-bg); border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid; place-items: center; color: var(--accent); font-weight: 800;
+    }
+    h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sub-title { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 14px;
+      margin: 14px 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .status-strip strong { color: var(--text); }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-bg); color: var(--green);
+      padding: 3px 9px; border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button:hover { color: var(--text); background: var(--hover); }
+    button.active { background: var(--accent); color: #06101d; }
+    .tool-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+    .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+    input[type="search"] {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      min-width: 240px;
+      margin-left: auto;
+    }
+    input[type="search"]:focus { outline: none; border-color: var(--accent); }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #0d1320;
+    }
+    tr.theme-row { background: var(--surface); cursor: pointer; }
+    tr.theme-row:hover { background: var(--hover); }
+    tr.subtheme-row { background: var(--surface-sub); cursor: pointer; }
+    tr.subtheme-row:hover { background: var(--hover); }
+    tr.stock-row { background: var(--surface-stock); }
+    tr.stock-row:hover { background: #131c2e; }
+    .arrow {
+      display: inline-block;
+      width: 18px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      transition: transform 0.15s;
+    }
+    .sub-indent { padding-left: 30px; }
+    .stock-indent {
+      padding-left: 52px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      min-width: 64px;
+      text-align: right;
+    }
+    .pos { color: var(--green); background: var(--green-bg); }
+    .neg { color: var(--red); background: var(--red-bg); }
+    .breadth-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .breadth-bar {
+      width: 56px; height: 6px; background: var(--red);
+      border-radius: 999px; overflow: hidden;
+    }
+    .breadth-fill { height: 100%; background: var(--green); }
+    .copy-tv-btn {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .copy-tv-btn:hover { background: var(--accent); color: #06101d; }
+    .copy-tv-btn.copied {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    a.tv-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    a.tv-link:hover { text-decoration: underline; }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: #132238; border: 1px solid var(--accent);
+      color: var(--text); padding: 10px 16px; border-radius: 8px;
+      font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .empty { text-align: center; padding: 38px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-icon">US</div>
+      <div>
+        <h1>US THEME TRACKER</h1>
+        <div class="sub-title">Theme &rarr; Sub-Theme &rarr; Stock Inline Momentum Dashboard ($20M+ 50D Avg Vol)</div>
+      </div>
+    </div>
+    <button class="tool-btn" onclick="copyAllTradingView(this)">Copy All Sectors to TradingView</button>
+  </header>
+
+  <div class="status-strip" id="statusStrip">
+    <span class="live-pill"><span class="dot"></span><span id="dataSource">Loading...</span></span>
+    <span>Updated: <strong id="updatedAt">--</strong></span>
+    <span>Themes: <strong id="statThemes">0</strong></span>
+    <span>Sub-Themes: <strong id="statSubthemes">0</strong></span>
+    <span>Stocks: <strong id="statStocks">0</strong></span>
+    <span>Advancers: <strong style="color:var(--green)" id="statAdv">0</strong></span>
+    <span>Decliners: <strong style="color:var(--red)" id="statDec">0</strong></span>
+  </div>
+
+  <div class="controls">
+    <div class="btn-group" id="viewGroup">
+      <button class="active" onclick="setView('hierarchy', this)">Themes Hierarchy</button>
+      <button onclick="setView('flat_subthemes', this)">All Sub-Themes Ranked</button>
+    </div>
+
+    <div class="btn-group" id="sortGroup">
+      <button class="active" onclick="setSort('r1d', this)">1D %</button>
+      <button onclick="setSort('r1w', this)">1W %</button>
+      <button onclick="setSort('r1m', this)">1M %</button>
+      <button onclick="setSort('r3m', this)">3M %</button>
+      <button onclick="setSort('r6m', this)">6M %</button>
+    </div>
+
+    <button class="tool-btn" onclick="expandAll()">Expand All</button>
+    <button class="tool-btn" onclick="collapseAll()">Collapse All</button>
+
+    <input type="search" id="searchInput" placeholder="Filter theme, sub-theme, or ticker..." oninput="render()" />
+  </div>
+
+  <div class="table-wrap" id="tableContainer"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let marketData = { themes: [] };
+    let viewMode = "hierarchy";
+    let sortKey = "r1d";
+    const expandedThemes = new Set();
+    const expandedSubThemes = new Set();
+
+    function fmtPct(val) {
+      const n = Number(val || 0);
+      const sign = n > 0 ? "+" : "";
+      const cls = n >= 0 ? "pos" : "neg";
+      return `<span class="pill ${cls}">${sign}${n.toFixed(2)}%</span>`;
+    }
+
+    function fmtVol(v) {
+      if (!v) return "--";
+      if (v >= 1e9) return (v / 1e9).toFixed(2) + "B";
+      if (v >= 1e6) return (v / 1e6).toFixed(2) + "M";
+      if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+      return String(v);
+    }
+
+    function breadthCell(adv, dec) {
+      const total = (adv + dec) || 1;
+      const pct = Math.round((adv / total) * 100);
+      return `
+        <div class="breadth-wrap">
+          <div class="breadth-bar"><div class="breadth-fill" style="width:${pct}%"></div></div>
+          <span style="font-size:0.78rem; color:var(--muted); min-width:44px;">${adv}G/${dec}R</span>
+        </div>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function flashBtn(btn, label) {
+      if (!btn) return;
+      const orig = btn.textContent;
+      btn.textContent = label;
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    function tvSymbol(sym) {
+      return sym.replace("-", ".");
+    }
+
+    function copySectorWatchlist(encTheme, btn, e) {
+      if (e) e.stopPropagation();
+      const themeName = decodeURIComponent(encTheme);
+      const theme = marketData.themes.find(t => t.name === themeName);
+      if (!theme) return;
+
+      const items = [];
+      let count = 0;
+      theme.subthemes.forEach(sub => {
+        items.push(`###${theme.name.toUpperCase()} - ${sub.name.toUpperCase()}`);
+        sub.stocks.forEach(st => {
+          items.push(tvSymbol(st.symbol));
+          count++;
+        });
+      });
+
+      navigator.clipboard.writeText(items.join(","));
+      flashBtn(btn, "Copied ✓");
+      showToast(`Copied ${theme.name} (${count} tickers) for TradingView`);
+    }
+
+    function copySubThemeWatchlist(encTheme, encSub, btn, e) {
+      if (e) e.stopPropagation();
+      const themeName = decodeURIComponent(encTheme);
+      const subName = decodeURIComponent(encSub);
+      const theme = marketData.themes.find(t => t.name === themeName);
+      const sub = theme ? theme.subthemes.find(s => s.name === subName) : null;
+      if (!sub) return;
+
+      const items = [`###${theme.name.toUpperCase()} - ${sub.name.toUpperCase()}`];
+      sub.stocks.forEach(st => items.push(tvSymbol(st.symbol)));
+
+      navigator.clipboard.writeText(items.join(","));
+      flashBtn(btn, "Copied ✓");
+      showToast(`Copied ${sub.name} (${sub.stocks.length} tickers) for TradingView`);
+    }
+
+    function copyAllTradingView(btn) {
+      const items = [];
+      let count = 0;
+      marketData.themes.forEach(t => {
+        t.subthemes.forEach(s => {
+          items.push(`###${t.name.toUpperCase()} - ${s.name.toUpperCase()}`);
+          s.stocks.forEach(st => {
+            items.push(tvSymbol(st.symbol));
+            count++;
+          });
+        });
+      });
+      navigator.clipboard.writeText(items.join(","));
+      flashBtn(btn, "Copied All ✓");
+      showToast(`Copied all ${count} tickers across ${marketData.themes.length} sectors`);
+    }
+
+    function toggleTheme(encTheme) {
+      const name = decodeURIComponent(encTheme);
+      if (expandedThemes.has(name)) expandedThemes.delete(name);
+      else expandedThemes.add(name);
+      render();
+    }
+
+    function toggleSubTheme(encKey) {
+      const key = decodeURIComponent(encKey);
+      if (expandedSubThemes.has(key)) expandedSubThemes.delete(key);
+      else expandedSubThemes.add(key);
+      render();
+    }
+
+    function expandAll() {
+      marketData.themes.forEach(t => {
+        expandedThemes.add(t.name);
+        t.subthemes.forEach(s => expandedSubThemes.add(`${t.name}::${s.name}`));
+      });
+      render();
+    }
+
+    function collapseAll() {
+      expandedThemes.clear();
+      expandedSubThemes.clear();
+      render();
+    }
+
+    function setView(mode, btn) {
+      viewMode = mode;
+      document.querySelectorAll("#viewGroup button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function setSort(key, btn) {
+      sortKey = key;
+      document.querySelectorAll("#sortGroup button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function renderStockRow(s, isLast) {
+      const branch = isLast ? "└─" : "├─";
+      const dvLabel = s.avg_dv_50d_m ? `50D: $${s.avg_dv_50d_m}M` : `Vol: ${fmtVol(s.volume)}`;
+      return `
+        <tr class="stock-row">
+          <td class="stock-indent"><span style="color:#3b4d6e; margin-right:6px;">${branch}</span><strong style="color:var(--text)">${s.symbol}</strong></td>
+          <td class="num" style="color:var(--text); font-weight:600;">$${s.price.toFixed(2)}</td>
+          <td class="num">${fmtPct(s.r1d)}</td>
+          <td class="num">${fmtPct(s.r1w)}</td>
+          <td class="num">${fmtPct(s.r1m)}</td>
+          <td class="num">${fmtPct(s.r3m)}</td>
+          <td class="num">${fmtPct(s.r6m)}</td>
+          <td class="num" style="color:var(--muted); font-size:0.8rem;">${dvLabel}</td>
+          <td class="num">
+            <a class="tv-link" href="https://www.tradingview.com/chart/?symbol=${tvSymbol(s.symbol)}" target="_blank" rel="noopener">Chart &#8599;</a>
+          </td>
+        </tr>`;
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("tableContainer");
+
+      if (!marketData.themes || !marketData.themes.length) {
+        container.innerHTML = `<div class="empty">Waiting for <code>data/market_data.json</code>. Run the GitHub Action workflow once to populate US market data.</div>`;
+        return;
+      }
+
+      if (viewMode === "flat_subthemes") {
+        let allSubs = [];
+        marketData.themes.forEach(t => {
+          t.subthemes.forEach(s => allSubs.push({ ...s, parentTheme: t.name }));
+        });
+
+        allSubs = allSubs
+          .filter(s =>
+            !q ||
+            s.name.toLowerCase().includes(q) ||
+            s.parentTheme.toLowerCase().includes(q) ||
+            s.stocks.some(st => st.symbol.toLowerCase().includes(q))
+          )
+          .sort((a, b) => b[sortKey] - a[sortKey]);
+
+        let rowsHtml = "";
+        allSubs.forEach(s => {
+          const subKey = `${s.parentTheme}::${s.name}`;
+          const isOpen = expandedSubThemes.has(subKey) || Boolean(q);
+          const arrow = isOpen ? "▼" : "▶";
+          const encT = encodeURIComponent(s.parentTheme);
+          const encS = encodeURIComponent(s.name);
+          const encK = encodeURIComponent(subKey);
+
+          rowsHtml += `
+            <tr class="subtheme-row" onclick="toggleSubTheme('${encK}')">
+              <td><span class="arrow">${arrow}</span><strong>${s.name}</strong> <span style="color:var(--muted); font-size:0.78rem;">(${s.parentTheme})</span></td>
+              <td class="num">${s.count} Stocks</td>
+              <td class="num">${fmtPct(s.r1d)}</td>
+              <td class="num">${fmtPct(s.r1w)}</td>
+              <td class="num">${fmtPct(s.r1m)}</td>
+              <td class="num">${fmtPct(s.r3m)}</td>
+              <td class="num">${fmtPct(s.r6m)}</td>
+              <td class="num">${breadthCell(s.advancers, s.decliners)}</td>
+              <td class="num"><button class="copy-tv-btn" onclick="copySubThemeWatchlist('${encT}', '${encS}', this, event)">Copy TV</button></td>
+            </tr>`;
+
+          if (isOpen) {
+            const sortedStocks = [...s.stocks]
+              .filter(st => !q || st.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.parentTheme.toLowerCase().includes(q))
+              .sort((a, b) => b[sortKey] - a[sortKey]);
+            sortedStocks.forEach((st, idx) => {
+              rowsHtml += renderStockRow(st, idx === sortedStocks.length - 1);
+            });
+          }
+        });
+
+        container.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Sub-Theme (Sector)</th>
+                <th class="num">Stocks / Price</th>
+                <th class="num">1D %</th>
+                <th class="num">1W %</th>
+                <th class="num">1M %</th>
+                <th class="num">3M %</th>
+                <th class="num">6M %</th>
+                <th class="num">Breadth / 50D Vol</th>
+                <th class="num">TradingView</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>`;
+        return;
+      }
+
+      const sortedThemes = [...marketData.themes]
+        .filter(t =>
+          !q ||
+          t.name.toLowerCase().includes(q) ||
+          t.subthemes.some(s => s.name.toLowerCase().includes(q) || s.stocks.some(st => st.symbol.toLowerCase().includes(q)))
+        )
+        .sort((a, b) => b[sortKey] - a[sortKey]);
+
+      let html = "";
+      sortedThemes.forEach(t => {
+        const themeOpen = expandedThemes.has(t.name) || Boolean(q);
+        const tArrow = themeOpen ? "▼" : "▶";
+        const encT = encodeURIComponent(t.name);
+
+        html += `
+          <tr class="theme-row" onclick="toggleTheme('${encT}')">
+            <td><span class="arrow">${tArrow}</span><strong style="font-size:0.92rem; letter-spacing:0.01em;">${t.name.toUpperCase()}</strong></td>
+            <td class="num" style="color:var(--muted)">${t.stock_count} Stocks</td>
+            <td class="num">${fmtPct(t.r1d)}</td>
+            <td class="num">${fmtPct(t.r1w)}</td>
+            <td class="num">${fmtPct(t.r1m)}</td>
+            <td class="num">${fmtPct(t.r3m)}</td>
+            <td class="num">${fmtPct(t.r6m)}</td>
+            <td class="num">${breadthCell(t.advancers, t.decliners)}</td>
+            <td class="num">
+              <button class="copy-tv-btn" onclick="copySectorWatchlist('${encT}', this, event)">Copy TV (${t.stock_count})</button>
+            </td>
+          </tr>`;
+
+        if (themeOpen) {
+          const sortedSubs = [...t.subthemes]
+            .filter(s =>
+              !q ||
+              t.name.toLowerCase().includes(q) ||
+              s.name.toLowerCase().includes(q) ||
+              s.stocks.some(st => st.symbol.toLowerCase().includes(q))
+            )
+            .sort((a, b) => b[sortKey] - a[sortKey]);
+
+          sortedSubs.forEach(s => {
+            const subKey = `${t.name}::${s.name}`;
+            const subOpen = expandedSubThemes.has(subKey) || Boolean(q);
+            const sArrow = subOpen ? "▼" : "▶";
+            const encS = encodeURIComponent(s.name);
+            const encK = encodeURIComponent(subKey);
+
+            html += `
+              <tr class="subtheme-row" onclick="toggleSubTheme('${encK}')">
+                <td class="sub-indent"><span class="arrow">${sArrow}</span><strong>${s.name}</strong></td>
+                <td class="num" style="color:var(--muted)">${s.count} Stocks</td>
+                <td class="num">${fmtPct(s.r1d)}</td>
+                <td class="num">${fmtPct(s.r1w)}</td>
+                <td class="num">${fmtPct(s.r1m)}</td>
+                <td class="num">${fmtPct(s.r3m)}</td>
+                <td class="num">${fmtPct(s.r6m)}</td>
+                <td class="num">${breadthCell(s.advancers, s.decliners)}</td>
+                <td class="num">
+                  <button class="copy-tv-btn" onclick="copySubThemeWatchlist('${encT}', '${encS}', this, event)">Copy TV</button>
+                </td>
+              </tr>`;
+
+            if (subOpen) {
+              const sortedStocks = [...s.stocks]
+                .filter(st => !q || t.name.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || st.symbol.toLowerCase().includes(q))
+                .sort((a, b) => b[sortKey] - a[sortKey]);
+              sortedStocks.forEach((st, idx) => {
+                html += renderStockRow(st, idx === sortedStocks.length - 1);
+              });
+            }
+          });
+        }
+      });
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Theme / Sub-Theme / Stock</th>
+              <th class="num">Count / Price</th>
+              <th class="num">1D %</th>
+              <th class="num">1W %</th>
+              <th class="num">1M %</th>
+              <th class="num">3M %</th>
+              <th class="num">6M %</th>
+              <th class="num">Breadth / 50D Vol</th>
+              <th class="num">TradingView</th>
+            </tr>
+          </thead>
+          <tbody>${html}</tbody>
+        </table>`;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`./data/market_data.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Not found");
+        marketData = await res.json();
+
+        document.getElementById("dataSource").textContent = marketData.source || "US Market EOD";
+        document.getElementById("updatedAt").textContent = marketData.updated_at || "--";
+        if (marketData.summary) {
+          document.getElementById("statThemes").textContent = marketData.summary.themes;
+          document.getElementById("statSubthemes").textContent = marketData.summary.subthemes;
+          document.getElementById("statStocks").textContent = marketData.summary.stocks;
+          document.getElementById("statAdv").textContent = marketData.summary.advancers;
+          document.getElementById("statDec").textContent = marketData.summary.decliners;
+        }
+        marketData.themes.slice(0, 2).forEach(t => expandedThemes.add(t.name));
+        render();
+      } catch (err) {
+        document.getElementById("dataSource").textContent = "Awaiting First Sync";
+        render();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
