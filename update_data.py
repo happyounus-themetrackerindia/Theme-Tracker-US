@@ -18,13 +18,361 @@ THEMES_FILE = "themes.csv"
 INCLUDE_ALL_US_ABOVE_20M = True
 MIN_AVG_DOLLAR_VOL_50D = 20_000_000  # $20 Million 50-day average daily dollar volume
 PREFILTER_MIN_DOLLAR_VOL = 4_000_000  # Wide $4M single-day pre-filter
-MAX_NEW_PROFILES_PER_RUN = 300       # Profiles 300 new stocks per run & caches permanently
+MAX_NEW_PROFILES_PER_RUN = 900       # Fetches up to 900 new business summaries per run & caches permanently
+MAX_LLM_BATCHES_PER_RUN = 15         # Up to 900 stocks (15 x 60) classified by Gemini per run & cached permanently
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
     "Referer": "https://www.nasdaq.com/",
 }
+
+THEME_ALIAS_MAP = {
+    "AI & Semiconductors": "Semiconductors & AI Hardware",
+    "Hyperscalers & Cloud": "Cloud & Data Center Infra",
+    "Cloud, Cybersecurity & DevOps": "Cloud & Data Center Infra",
+    "Aerospace Defense & SpaceTech": "Aerospace, Defense & SpaceTech",
+    "Biotech & Pharma": "Biotech & Drug Discovery",
+    "MedTech & Healthcare Services": "MedTech & Surgical Robotics",
+    "Banking & Capital Markets": "Banking & Institutional Finance",
+    "Fintech Payments & Crypto": "Fintech, Payments & Crypto",
+    "Consumer Internet & E-Commerce": "Consumer Internet & Digital Media",
+    "Media Gaming & Streaming": "Streaming, Media & Advertising",
+    "Retail & Consumer Discretionary": "Retail & Consumer Brands",
+    "Restaurants & Consumer Staples": "Consumer Staples & Beverages",
+    "Industrials & Reshoring": "Industrial Automation & Machinery",
+    "Metals Mining & Rare Earths": "Metals, Mining & Critical Minerals",
+    "Oil Gas & Energy": "Oil, Gas & LNG Energy",
+    "Homebuilders & Real Estate": "Real Estate & REITs",
+    "Airlines Travel & Logistics": "Airlines, Travel & Hospitality",
+    "Telecom & Insurance": "Networking & Telecom Infra",
+}
+
+# 145+ Yahoo Finance granular industryKey -> (Theme, SubTheme) baseline priors
+YF_INDUSTRY_MAP = {
+    "semiconductors": ("Semiconductors & AI Hardware", "Chip Designers & Fabless Semis"),
+    "semiconductor-equipment-materials": ("Semiconductors & AI Hardware", "Foundries & Wafer Fab Equipment"),
+    "computer-hardware": ("Semiconductors & AI Hardware", "AI Servers, Storage & Peripherals"),
+    "electronic-components": ("Semiconductors & AI Hardware", "Electronic Components & PCBs"),
+    "scientific-technical-instruments": ("Semiconductors & AI Hardware", "Sensors, Optics & Test Instruments"),
+    "communication-equipment": ("Networking & Telecom Infra", "Optical & AI Networking Gear"),
+    "consumer-electronics": ("Consumer Hardware & Smart Devices", "Consumer Electronics & Wearables"),
+    "software-infrastructure": ("Cloud & Data Center Infra", "Cloud Infra, DevOps & Observability"),
+    "software-application": ("Enterprise Software & SaaS", "Vertical & Enterprise SaaS"),
+    "information-technology-services": ("IT Consulting & Digital Engineering", "IT Services & Cloud Integration"),
+    "internet-content-information": ("Consumer Internet & Digital Media", "Search, Social & Digital Platforms"),
+    "internet-retail": ("E-Commerce & Marketplaces", "Online Retail & Marketplaces"),
+    "electronic-gaming-multimedia": ("Gaming & Interactive Entertainment", "Video Games & Interactive Media"),
+    "biotechnology": ("Biotech & Drug Discovery", "Clinical & Specialty Biotech"),
+    "drug-manufacturers-general": ("Pharmaceuticals & Therapeutics", "Large-Cap & Global Pharma"),
+    "drug-manufacturers-specialty-generic": ("Pharmaceuticals & Therapeutics", "Specialty & Generic Pharma"),
+    "medical-devices": ("MedTech & Surgical Robotics", "Medical Devices & Implants"),
+    "medical-instruments-supplies": ("MedTech & Surgical Robotics", "Medical Instruments & Supplies"),
+    "diagnostics-research": ("Diagnostics, Genomics & Life Sciences", "Diagnostic Labs & Life Science Tools"),
+    "healthcare-plans": ("Healthcare Providers & Managed Care", "Health Insurance & Managed Care"),
+    "medical-care-facilities": ("Healthcare Providers & Managed Care", "Hospitals, Clinics & Outpatient Care"),
+    "medical-distribution": ("Healthcare Providers & Managed Care", "Pharma & Medical Supply Distribution"),
+    "health-information-services": ("Digital Health & HealthTech", "Healthcare IT & Telemedicine"),
+    "aerospace-defense": ("Aerospace, Defense & SpaceTech", "Defense Primes & Aerospace Systems"),
+    "utilities-regulated-electric": ("Power, Grid & Utilities", "Regulated Electric Utilities"),
+    "utilities-independent-power-producers": ("AI Power & Nuclear Grid", "Independent Power Producers (IPPs)"),
+    "utilities-renewable": ("Clean Energy & Solar", "Renewable Power Developers"),
+    "utilities-diversified": ("Power, Grid & Utilities", "Multi-Utilities & Grid Operators"),
+    "utilities-regulated-gas": ("Power, Grid & Utilities", "Gas Distribution Utilities"),
+    "utilities-regulated-water": ("Water & Environmental Infra", "Water Utilities & Treatment"),
+    "solar": ("Clean Energy & Solar", "Solar Modules, Inverters & Storage"),
+    "electrical-equipment-parts": ("AI Power & Nuclear Grid", "Grid Transformers, Switchgear & Cooling"),
+    "specialty-industrial-machinery": ("Industrial Automation & Machinery", "Specialty Industrial Machinery"),
+    "farm-heavy-construction-machinery": ("Industrial Automation & Machinery", "Heavy Construction & Ag Machinery"),
+    "tools-accessories": ("Industrial Automation & Machinery", "Industrial Tools & Hardware"),
+    "auto-manufacturers": ("EV & Automotive Ecosystem", "EV & Global Automakers"),
+    "auto-parts": ("EV & Automotive Ecosystem", "Auto Parts, Sensors & EV Components"),
+    "auto-truck-dealerships": ("EV & Automotive Ecosystem", "Auto Dealerships & Fleet Retail"),
+    "recreational-vehicles": ("EV & Automotive Ecosystem", "Powersports, RVs & Marine"),
+    "banks-diversified": ("Banking & Institutional Finance", "Money Center & Global Banks"),
+    "banks-regional": ("Banking & Institutional Finance", "Regional & Commercial Banks"),
+    "capital-markets": ("Capital Markets & Asset Management", "Investment Banks, Brokers & Wealth"),
+    "asset-management": ("Capital Markets & Asset Management", "Asset Managers & Private Equity"),
+    "financial-data-stock-exchanges": ("Capital Markets & Asset Management", "Exchanges, Ratings & Market Data"),
+    "credit-services": ("Fintech, Payments & Crypto", "Payments, Cards & Consumer Lending"),
+    "mortgage-finance": ("Fintech, Payments & Crypto", "Mortgage & Housing Finance"),
+    "financial-conglomerates": ("Banking & Institutional Finance", "Diversified Financial Holdings"),
+    "insurance-property-casualty": ("Insurance & Reinsurance", "Property & Casualty Insurance"),
+    "insurance-life": ("Insurance & Reinsurance", "Life & Annuity Insurance"),
+    "insurance-diversified": ("Insurance & Reinsurance", "Multi-Line Insurance"),
+    "insurance-brokers": ("Insurance & Reinsurance", "Insurance Brokers & Risk Advisory"),
+    "insurance-specialty": ("Insurance & Reinsurance", "Specialty & Reinsurance"),
+    "insurance-reinsurance": ("Insurance & Reinsurance", "Specialty & Reinsurance"),
+    "residential-construction": ("Homebuilders & Building Products", "US Homebuilders & Communities"),
+    "building-products-equipment": ("Homebuilders & Building Products", "HVAC, Building Products & Fixtures"),
+    "building-materials": ("Homebuilders & Building Products", "Aggregates, Cement & Construction Materials"),
+    "engineering-construction": ("Infrastructure & Civil Engineering", "Heavy Civil, Grid & Infra EPC"),
+    "reit-industrial": ("Real Estate & REITs", "Industrial & Logistics REITs"),
+    "reit-specialty": ("Real Estate & REITs", "Data Center, Tower & Specialty REITs"),
+    "reit-residential": ("Real Estate & REITs", "Residential & Apartment REITs"),
+    "reit-retail": ("Real Estate & REITs", "Retail & Shopping Center REITs"),
+    "reit-healthcare-facilities": ("Real Estate & REITs", "Healthcare & Senior Housing REITs"),
+    "reit-office": ("Real Estate & REITs", "Office & Commercial REITs"),
+    "reit-hotel-motel": ("Real Estate & REITs", "Hotel & Lodging REITs"),
+    "reit-mortgage": ("Real Estate & REITs", "Mortgage REITs (mREITs)"),
+    "reit-diversified": ("Real Estate & REITs", "Diversified REITs"),
+    "real-estate-services": ("Real Estate & REITs", "Real Estate Brokerage & Services"),
+    "real-estate-development": ("Real Estate & REITs", "Real Estate Development"),
+    "oil-gas-integrated": ("Oil, Gas & LNG Energy", "Integrated Oil & Gas Majors"),
+    "oil-gas-e-p": ("Oil, Gas & LNG Energy", "Oil & Gas Exploration & Production"),
+    "oil-gas-midstream": ("Oil, Gas & LNG Energy", "Pipelines, Storage & LNG Midstream"),
+    "oil-gas-equipment-services": ("Oil, Gas & LNG Energy", "Oilfield Services & Drilling"),
+    "oil-gas-refining-marketing": ("Oil, Gas & LNG Energy", "Refining & Fuel Marketing"),
+    "oil-gas-drilling": ("Oil, Gas & LNG Energy", "Offshore & Land Drilling"),
+    "uranium": ("AI Power & Nuclear Grid", "Nuclear Power & Uranium"),
+    "thermal-coal": ("Metals, Mining & Critical Minerals", "Metallurgical & Thermal Coal"),
+    "coking-coal": ("Metals, Mining & Critical Minerals", "Metallurgical & Thermal Coal"),
+    "gold": ("Metals, Mining & Critical Minerals", "Gold & Precious Metal Miners"),
+    "silver": ("Metals, Mining & Critical Minerals", "Silver & Precious Metal Miners"),
+    "other-precious-metals-mining": ("Metals, Mining & Critical Minerals", "Silver & Precious Metal Miners"),
+    "copper": ("Metals, Mining & Critical Minerals", "Copper & Base Metal Miners"),
+    "steel": ("Metals, Mining & Critical Minerals", "Steel & Alloy Producers"),
+    "aluminum": ("Metals, Mining & Critical Minerals", "Aluminum & Industrial Metals"),
+    "other-industrial-metals-mining": ("Metals, Mining & Critical Minerals", "Lithium, Rare Earths & Battery Metals"),
+    "specialty-chemicals": ("Chemicals & Agricultural Inputs", "Specialty & Electronic Chemicals"),
+    "chemicals": ("Chemicals & Agricultural Inputs", "Commodity & Industrial Chemicals"),
+    "agricultural-inputs": ("Chemicals & Agricultural Inputs", "Fertilizers & Crop Protection"),
+    "discount-stores": ("Retail & Consumer Brands", "Big-Box & Discount Retailers"),
+    "home-improvement-retail": ("Retail & Consumer Brands", "Home Improvement & Furnishings"),
+    "apparel-retail": ("Retail & Consumer Brands", "Apparel & Specialty Retail"),
+    "apparel-manufacturing": ("Retail & Consumer Brands", "Activewear, Apparel & Accessories"),
+    "footwear-accessories": ("Retail & Consumer Brands", "Footwear & Performance Brands"),
+    "department-stores": ("Retail & Consumer Brands", "Department Stores & Omnichannel"),
+    "specialty-retail": ("Retail & Consumer Brands", "Specialty & Niche Retail"),
+    "luxury-goods": ("Retail & Consumer Brands", "Luxury, Jewelry & Watches"),
+    "furnishings-fixtures-appliances": ("Retail & Consumer Brands", "Home Furnishings & Appliances"),
+    "restaurants": ("Restaurants & Foodservice", "Fast Casual, QSR & Dining Chains"),
+    "beverages-non-alcoholic": ("Consumer Staples & Beverages", "Energy Drinks & Non-Alcoholic Beverages"),
+    "beverages-brewers": ("Consumer Staples & Beverages", "Brewers, Spirits & Wine"),
+    "beverages-wineries-distilleries": ("Consumer Staples & Beverages", "Brewers, Spirits & Wine"),
+    "packaged-foods": ("Consumer Staples & Beverages", "Packaged Foods & Snacks"),
+    "confectioners": ("Consumer Staples & Beverages", "Packaged Foods & Snacks"),
+    "farm-products": ("Consumer Staples & Beverages", "Agribusiness & Protein Producers"),
+    "household-personal-products": ("Consumer Staples & Beverages", "Household & Beauty Products"),
+    "grocery-stores": ("Consumer Staples & Beverages", "Grocery & Supermarkets"),
+    "tobacco": ("Consumer Staples & Beverages", "Tobacco & Nicotine Alternatives"),
+    "airlines": ("Airlines, Travel & Hospitality", "Commercial Airlines"),
+    "resorts-casinos": ("Airlines, Travel & Hospitality", "Resorts, Casinos & Gaming"),
+    "lodging": ("Airlines, Travel & Hospitality", "Hotels & Lodging"),
+    "travel-services": ("Airlines, Travel & Hospitality", "Online Travel & Cruise Lines"),
+    "railroads": ("Transport, Freight & Logistics", "Class-I Freight Railroads"),
+    "integrated-freight-logistics": ("Transport, Freight & Logistics", "Parcel, Air Freight & 3PL Logistics"),
+    "trucking": ("Transport, Freight & Logistics", "Trucking & LTL Carriers"),
+    "marine-shipping": ("Transport, Freight & Logistics", "Marine Shipping & Tankers"),
+    "telecom-services": ("Networking & Telecom Infra", "Wireless & Fiber Telecom Carriers"),
+    "entertainment": ("Streaming, Media & Advertising", "Streaming, Studios & Live Events"),
+    "broadcasting": ("Streaming, Media & Advertising", "TV Broadcasting & Radio"),
+    "advertising-agencies": ("Streaming, Media & Advertising", "AdTech & Marketing Agencies"),
+    "publishing": ("Streaming, Media & Advertising", "Digital Publishing & Information"),
+    "waste-management": ("Water & Environmental Infra", "Waste Management & Recycling"),
+    "pollution-treatment-controls": ("Water & Environmental Infra", "Water Treatment & Environmental Tech"),
+    "specialty-business-services": ("Commercial & Business Services", "B2B Outsourcing & Specialty Services"),
+    "staffing-employment-services": ("Commercial & Business Services", "Staffing & Workforce Solutions"),
+    "security-protection-services": ("Commercial & Business Services", "Physical Security & Fleet Safety"),
+    "rental-leasing-services": ("Commercial & Business Services", "Equipment & Fleet Leasing"),
+    "consulting-services": ("Commercial & Business Services", "Management & Technical Consulting"),
+    "education-training-services": ("EdTech & Consumer Services", "Education & Digital Learning"),
+    "personal-services": ("EdTech & Consumer Services", "Consumer & Wellness Services"),
+    "packaging-containers": ("Packaging & Paper Products", "Sustainable Packaging & Containers"),
+    "paper-paper-products": ("Packaging & Paper Products", "Paper & Forest Products"),
+}
+
+# Domain-scored thematic rules: evaluates Core Business (first 2 sentences = 3x weight) vs Body Text (1x weight)
+SCORED_SUBTHEMES = [
+    {
+        "theme": "Cybersecurity",
+        "subtheme": "Cloud, SASE & Network Security",
+        "allowed_ik": {"software-application", "software-infrastructure", "communication-equipment", "information-technology-services", ""},
+        "phrases": {
+            "cybersecurity": 8, "cloud-based security": 10, "cloud security": 9, "network security": 8,
+            "sase": 10, "secure access service edge": 10, "security service edge": 10, "casb": 10,
+            "cloud access security": 10, "zero trust": 9, "firewall": 8, "web application firewall": 9,
+            "ddos": 8, "secure web gateway": 9, "application security": 7, "threat prevention": 7,
+        },
+        "threshold": 7,
+    },
+    {
+        "theme": "Cybersecurity",
+        "subtheme": "Endpoint, Identity & Data Security",
+        "allowed_ik": {"software-application", "software-infrastructure", "information-technology-services", ""},
+        "phrases": {
+            "endpoint security": 10, "endpoint protection": 9, "threat detection": 8, "threat intelligence": 8,
+            "identity security": 10, "identity and access": 9, "identity governance": 9, "privileged access": 10,
+            "data loss prevention": 10, "data security": 8, "vulnerability management": 9,
+            "siem": 9, "xdr": 9, "ransomware": 8, "malware": 8, "cyber defense": 8,
+        },
+        "threshold": 7,
+    },
+    {
+        "theme": "AI Software & Agents",
+        "subtheme": "Conversational AI & Enterprise Agents",
+        "allowed_ik": {"software-application", "software-infrastructure", "information-technology-services", "internet-content-information", ""},
+        "phrases": {
+            "conversational ai": 10, "ai avatar": 10, "human-like ai": 10, "ai agent": 9,
+            "agentic ai": 10, "virtual assistant": 8, "voice ai": 9, "speech recognition": 7,
+            "generative ai": 7, "customer engagement platform": 6,
+        },
+        "threshold": 7,
+    },
+    {
+        "theme": "AI Software & Agents",
+        "subtheme": "AI Data, Analytics & Observability",
+        "allowed_ik": {"software-application", "software-infrastructure", "information-technology-services", ""},
+        "phrases": {
+            "data warehouse": 9, "data lake": 9, "data cloud": 9, "observability": 9,
+            "application performance monitoring": 9, "log management": 8, "data streaming": 8,
+            "big data": 7, "predictive analytics": 7, "business intelligence": 7,
+            "enterprise ai": 8, "machine learning platform": 8, "decision intelligence": 8,
+        },
+        "threshold": 7,
+    },
+    {
+        "theme": "Cloud & Data Center Infra",
+        "subtheme": "AI Neoclouds & Data Centers",
+        "allowed_ik": {"software-infrastructure", "reit-specialty", "information-technology-services", "computer-hardware", "utilities-independent-power-producers", ""},
+        "phrases": {
+            "data center": 8, "colocation": 9, "hyperscale": 8, "gpu cloud": 10,
+            "ai infrastructure": 8, "high-performance computing": 8, "ai cloud": 9,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Semiconductors & AI Hardware",
+        "subtheme": "AI Networking, Optics & Interconnects",
+        "allowed_ik": {"semiconductors", "communication-equipment", "electronic-components", "scientific-technical-instruments", ""},
+        "phrases": {
+            "optical transceiver": 10, "optical networking": 9, "photonics": 9, "silicon photonics": 10,
+            "data center switch": 9, "ethernet switch": 8, "interconnect": 8, "retimer": 10,
+            "high-speed connectivity": 8, "fiber optic": 7,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Aerospace, Defense & SpaceTech",
+        "subtheme": "SpaceTech, Launch & Satellites",
+        "allowed_ik": {"aerospace-defense", "telecom-services", "communication-equipment", "scientific-technical-instruments", ""},
+        "phrases": {
+            "launch vehicle": 10, "orbital": 9, "satellite": 8, "spacecraft": 10,
+            "lunar": 10, "space exploration": 10, "earth observation": 9, "low earth orbit": 10,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Aerospace, Defense & SpaceTech",
+        "subtheme": "Drones, UAVs & eVTOL Mobility",
+        "allowed_ik": {"aerospace-defense", "auto-manufacturers", "airlines", ""},
+        "phrases": {
+            "unmanned aerial": 10, "unmanned aircraft": 10, "drone": 9, "uav": 9,
+            "evtol": 10, "electric vertical takeoff": 10, "air taxi": 10, "loitering munition": 10,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Quantum & Robotics",
+        "subtheme": "Quantum Computing",
+        "allowed_ik": {"computer-hardware", "semiconductors", "software-infrastructure", "software-application", ""},
+        "phrases": {
+            "quantum computing": 10, "quantum computer": 10, "qubit": 10, "quantum annealing": 10,
+            "quantum processor": 10, "quantum cryptography": 9,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Quantum & Robotics",
+        "subtheme": "Robotics & Warehouse Automation",
+        "allowed_ik": {"specialty-industrial-machinery", "medical-devices", "software-application", "computer-hardware", ""},
+        "phrases": {
+            "warehouse automation": 10, "autonomous mobile robot": 10, "surgical robot": 10,
+            "robotic system": 8, "humanoid": 10, "industrial automation": 7, "machine vision": 8,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "AI Power & Nuclear Grid",
+        "subtheme": "Nuclear Power & Uranium",
+        "allowed_ik": {"uranium", "utilities-independent-power-producers", "utilities-regulated-electric", "specialty-industrial-machinery", ""},
+        "phrases": {
+            "nuclear": 8, "uranium": 9, "small modular reactor": 10, "smr": 9,
+            "nuclear fuel": 10, "enrichment": 8, "nuclear power": 9,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "AI Power & Nuclear Grid",
+        "subtheme": "Data Center Cooling, Transformers & Grid Gear",
+        "allowed_ik": {"electrical-equipment-parts", "building-products-equipment", "specialty-industrial-machinery", "engineering-construction", ""},
+        "phrases": {
+            "liquid cooling": 10, "thermal management": 9, "data center power": 10,
+            "switchgear": 9, "transformer": 8, "uninterruptible power": 9, "grid infrastructure": 8,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Biotech & Drug Discovery",
+        "subtheme": "AI Drug Discovery & Precision Genomics",
+        "allowed_ik": {"biotechnology", "diagnostics-research", "health-information-services", ""},
+        "phrases": {
+            "ai-driven drug": 10, "generative ai drug": 10, "computational biology": 10,
+            "machine learning": 7, "artificial intelligence": 7, "genomic": 7, "precision medicine": 7,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Biotech & Drug Discovery",
+        "subtheme": "Metabolic, GLP-1 & Endocrine Biotech",
+        "allowed_ik": {"biotechnology", "drug-manufacturers-general", "drug-manufacturers-specialty-generic", ""},
+        "phrases": {
+            "glp-1": 10, "obesity": 9, "metabolic": 8, "endocrine": 9,
+            "peptide": 8, "diabetes": 7, "weight management": 8, "hypoparathyroidism": 10,
+        },
+        "threshold": 7,
+    },
+    {
+        "theme": "Biotech & Drug Discovery",
+        "subtheme": "Oncology & Targeted Therapies",
+        "allowed_ik": {"biotechnology", "drug-manufacturers-general", "drug-manufacturers-specialty-generic", ""},
+        "phrases": {
+            "oncology": 9, "cancer": 8, "tumor": 8, "immuno-oncology": 10,
+            "car-t": 10, "antibody-drug conjugate": 10, "bispecific": 9,
+        },
+        "threshold": 7,
+    },
+    {
+        "theme": "Biotech & Drug Discovery",
+        "subtheme": "Gene Editing, RNA & Rare Disease",
+        "allowed_ik": {"biotechnology", "drug-manufacturers-general", "drug-manufacturers-specialty-generic", ""},
+        "phrases": {
+            "gene therapy": 10, "gene editing": 10, "crispr": 10, "mrna": 9,
+            "rnai": 10, "sirna": 10, "antisense": 9, "rare disease": 8, "orphan disease": 8,
+        },
+        "threshold": 7,
+    },
+    {
+        "theme": "Fintech, Payments & Crypto",
+        "subtheme": "Crypto, Bitcoin Miners & Digital Assets",
+        "allowed_ik": {"capital-markets", "software-infrastructure", "software-application", "financial-data-stock-exchanges", "credit-services", ""},
+        "phrases": {
+            "bitcoin mining": 10, "bitcoin": 8, "cryptocurrency": 10, "digital asset": 9,
+            "blockchain": 8, "crypto exchange": 10, "stablecoin": 10,
+        },
+        "threshold": 8,
+    },
+    {
+        "theme": "Metals, Mining & Critical Minerals",
+        "subtheme": "Lithium, Rare Earths & Battery Metals",
+        "allowed_ik": {"other-industrial-metals-mining", "specialty-chemicals", "chemicals", ""},
+        "phrases": {
+            "lithium": 9, "rare earth": 10, "critical mineral": 10, "cobalt": 9,
+            "graphite": 9, "battery metal": 10, "neodymium": 10,
+        },
+        "threshold": 8,
+    },
+]
 
 
 def load_profiles_cache():
@@ -50,13 +398,11 @@ def fetch_single_yf_profile(sym: str):
         summary = str(info.get("longBusinessSummary") or "").strip()
         ind_key = str(info.get("industryKey") or "").strip().lower()
         sec_key = str(info.get("sectorKey") or "").strip().lower()
-        ind_disp = str(info.get("industry") or "").strip()
         if summary or ind_key:
             return sym, {
                 "ik": ind_key,
                 "sk": sec_key,
-                "id": ind_disp,
-                "sum": summary[:900],
+                "sum": summary[:1100],
             }
     except Exception:
         pass
@@ -64,262 +410,184 @@ def fetch_single_yf_profile(sym: str):
 
 
 def enrich_profiles_cache(symbols_by_liquidity: list, cache: dict):
-    """Fetches missing business summaries in parallel (capped per run to respect rate limits)."""
-    missing = [s for s in symbols_by_liquidity if s not in cache]
+    """Fetches missing business summaries in parallel and stores permanently in cache."""
+    missing = [s for s in symbols_by_liquidity if not cache.get(s, {}).get("sum") and not cache.get(s, {}).get("ik")]
     if not missing:
         return cache
 
     batch = missing[:MAX_NEW_PROFILES_PER_RUN]
-    print(f"Enriching {len(batch)} new stock business profiles ({len(cache)} already cached)...")
+    print(f"Fetching business descriptions for {len(batch)} new stocks ({len(cache)} cached)...")
 
     added = 0
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures = {pool.submit(fetch_single_yf_profile, sym): sym for sym in batch}
         for fut in as_completed(futures):
             sym, profile = fut.result()
             if profile:
-                cache[sym] = profile
+                existing = cache.get(sym, {})
+                existing.update(profile)
+                cache[sym] = existing
                 added += 1
 
     if added > 0:
         save_profiles_cache(cache)
-        print(f"Cached {added} new stock profiles (total cached: {len(cache)})")
+        print(f"Saved {added} new business descriptions (total cached: {len(cache)})")
     return cache
 
 
-def has_kw(text: str, keywords: tuple) -> bool:
-    for kw in keywords:
-        if len(kw) <= 3:
-            if re.search(rf"\b{re.escape(kw)}\b", text):
-                return True
-        elif kw in text:
-            return True
-    return False
+def classify_with_gemini_llm(symbols_by_liquidity: list, nasdaq_meta_map: dict, cache: dict):
+    """Uses Gemini 3.5 Flash-Lite (when GEMINI_API_KEY secret is set) to semantically classify companies by business nature."""
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return cache
+
+    # Only classify tickers that have a summary/industry and haven't been LLM-verified yet
+    to_classify = [
+        s for s in symbols_by_liquidity
+        if cache.get(s) and cache[s].get("llm_v") != 1
+    ]
+    if not to_classify:
+        return cache
+
+    allowed_pairs = sorted(list(set(YF_INDUSTRY_MAP.values()) | {(r["theme"], r["subtheme"]) for r in SCORED_SUBTHEMES}))
+    taxonomy_text = "\n".join([f"- {t} > {st}" for t, st in allowed_pairs])
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": api_key,
+    }
+
+    batch_size = 60
+    batches = [to_classify[i : i + batch_size] for i in range(0, len(to_classify), batch_size)][:MAX_LLM_BATCHES_PER_RUN]
+    classified_count = 0
+
+    for b_idx, batch in enumerate(batches):
+        items_lines = []
+        for sym in batch:
+            meta = nasdaq_meta_map.get(sym, {})
+            prof = cache.get(sym, {})
+            desc = (prof.get("sum") or meta.get("industry") or "").replace("\n", " ")[:420]
+            items_lines.append(f"{sym} | {meta.get('name', sym)} | {desc}")
+
+        prompt = (
+            "You are an institutional equity analyst. Classify each US stock into its SINGLE most accurate "
+            "Theme and SubTheme based strictly on what product or service generates its core business revenue "
+            "(ignore generic buzzwords like 'uses AI' if it is a bank, retailer, or biotech).\n\n"
+            "Pick ONLY from these exact Theme > SubTheme pairs:\n"
+            f"{taxonomy_text}\n\n"
+            "Return ONLY a JSON object mapping each ticker symbol to {\"t\": \"Theme\", \"s\": \"SubTheme\"}.\n\n"
+            "Stocks:\n" + "\n".join(items_lines)
+        )
+
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "thinkingConfig": {"thinkingLevel": "MINIMAL"},
+            },
+        }
+
+        try:
+            resp = requests.post(url, headers=headers, json=payload, timeout=45)
+            if resp.status_code != 200:
+                print(f"Gemini LLM batch {b_idx + 1} HTTP {resp.status_code}: {resp.text[:180]}")
+                break
+
+            raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(raw_text)
+            valid_set = set(allowed_pairs)
+
+            for sym, val in parsed.items():
+                sym_u = sym.strip().upper()
+                if sym_u in cache and isinstance(val, dict):
+                    t_val = str(val.get("t", "")).strip()
+                    s_val = str(val.get("s", "")).strip()
+                    if (t_val, s_val) in valid_set:
+                        cache[sym_u]["ai_t"] = t_val
+                        cache[sym_u]["ai_s"] = s_val
+                        cache[sym_u]["llm_v"] = 1
+                        classified_count += 1
+            time.sleep(0.5)
+        except Exception as e:
+            print(f"Gemini LLM batch {b_idx + 1} skip: {e}")
+            break
+
+    if classified_count > 0:
+        save_profiles_cache(cache)
+        print(f"Gemini LLM semantically classified {classified_count} stocks")
+    return cache
 
 
-# Direct mapping for all ~145 Yahoo Finance industryKey classifications
-YF_INDUSTRY_MAP = {
-    # Semiconductors & Hardware
-    "semiconductors": ("Semiconductors & AI Hardware", "Chip Designers & Fabless Semis"),
-    "semiconductor-equipment-materials": ("Semiconductors & AI Hardware", "Foundries & Wafer Fab Equipment"),
-    "computer-hardware": ("Semiconductors & AI Hardware", "AI Servers, Storage & Peripherals"),
-    "electronic-components": ("Semiconductors & AI Hardware", "Electronic Components & PCBs"),
-    "scientific-technical-instruments": ("Semiconductors & AI Hardware", "Sensors, Optics & Test Instruments"),
-    "communication-equipment": ("Networking & Telecom Infra", "Optical & AI Networking Gear"),
-    "consumer-electronics": ("Consumer Hardware & Smart Devices", "Consumer Electronics & Wearables"),
-    # Software, Cloud & Cybersecurity
-    "software-infrastructure": ("Cloud, Cybersecurity & DevOps", "Cloud Infra, DevOps & Observability"),
-    "software-application": ("Enterprise Software & SaaS", "Vertical & Enterprise SaaS"),
-    "information-technology-services": ("IT Consulting & Digital Engineering", "IT Services & Cloud Integration"),
-    "internet-content-information": ("Consumer Internet & Digital Media", "Search, Social & Digital Platforms"),
-    "internet-retail": ("E-Commerce & Marketplaces", "Online Retail & Marketplaces"),
-    "electronic-gaming-multimedia": ("Gaming & Interactive Entertainment", "Video Games & Interactive Media"),
-    # Biotech, Pharma & MedTech
-    "biotechnology": ("Biotech & Drug Discovery", "Clinical & Specialty Biotech"),
-    "drug-manufacturers-general": ("Pharmaceuticals & Therapeutics", "Large-Cap & Global Pharma"),
-    "drug-manufacturers-specialty-generic": ("Pharmaceuticals & Therapeutics", "Specialty & Generic Pharma"),
-    "medical-devices": ("MedTech & Surgical Robotics", "Medical Devices & Implants"),
-    "medical-instruments-supplies": ("MedTech & Surgical Robotics", "Medical Instruments & Supplies"),
-    "diagnostics-research": ("Diagnostics, Genomics & Life Sciences", "Diagnostic Labs & Life Science Tools"),
-    "healthcare-plans": ("Healthcare Providers & Managed Care", "Health Insurance & Managed Care"),
-    "medical-care-facilities": ("Healthcare Providers & Managed Care", "Hospitals, Clinics & Outpatient Care"),
-    "medical-distribution": ("Healthcare Providers & Managed Care", "Pharma & Medical Supply Distribution"),
-    "health-information-services": ("Digital Health & HealthTech", "Healthcare IT & Telemedicine"),
-    # Aerospace, Defense & Space
-    "aerospace-defense": ("Aerospace, Defense & SpaceTech", "Defense Primes & Aerospace Systems"),
-    # Power, Grid, Nuclear & Renewables
-    "utilities-regulated-electric": ("Power, Grid & Utilities", "Regulated Electric Utilities"),
-    "utilities-independent-power-producers": ("AI Power & Nuclear Grid", "Independent Power Producers (IPPs)"),
-    "utilities-renewable": ("Clean Energy & Solar", "Renewable Power Developers"),
-    "utilities-diversified": ("Power, Grid & Utilities", "Multi-Utilities & Grid Operators"),
-    "utilities-regulated-gas": ("Power, Grid & Utilities", "Gas Distribution Utilities"),
-    "utilities-regulated-water": ("Water & Environmental Infra", "Water Utilities & Treatment"),
-    "solar": ("Clean Energy & Solar", "Solar Modules, Inverters & Storage"),
-    "electrical-equipment-parts": ("AI Power & Nuclear Grid", "Grid Transformers, Switchgear & Cooling"),
-    # Quantum & Robotics
-    "specialty-industrial-machinery": ("Industrial Automation & Machinery", "Specialty Industrial Machinery"),
-    "farm-heavy-construction-machinery": ("Industrial Automation & Machinery", "Heavy Construction & Ag Machinery"),
-    "tools-accessories": ("Industrial Automation & Machinery", "Industrial Tools & Hardware"),
-    # EV, Auto & Mobility
-    "auto-manufacturers": ("EV & Automotive Ecosystem", "EV & Global Automakers"),
-    "auto-parts": ("EV & Automotive Ecosystem", "Auto Parts, Sensors & EV Components"),
-    "auto-truck-dealerships": ("EV & Automotive Ecosystem", "Auto Dealerships & Fleet Retail"),
-    "recreational-vehicles": ("EV & Automotive Ecosystem", "Powersports, RVs & Marine"),
-    # Banking, Capital Markets, Fintech & Insurance
-    "banks-diversified": ("Banking & Institutional Finance", "Money Center & Global Banks"),
-    "banks-regional": ("Banking & Institutional Finance", "Regional & Commercial Banks"),
-    "capital-markets": ("Capital Markets & Asset Management", "Investment Banks, Brokers & Wealth"),
-    "asset-management": ("Capital Markets & Asset Management", "Asset Managers & Private Equity"),
-    "financial-data-stock-exchanges": ("Capital Markets & Asset Management", "Exchanges, Ratings & Market Data"),
-    "credit-services": ("Fintech, Payments & Crypto", "Payments, Cards & Consumer Lending"),
-    "mortgage-finance": ("Fintech, Payments & Crypto", "Mortgage & Housing Finance"),
-    "financial-conglomerates": ("Banking & Institutional Finance", "Diversified Financial Holdings"),
-    "insurance-property-casualty": ("Insurance & Reinsurance", "Property & Casualty Insurance"),
-    "insurance-life": ("Insurance & Reinsurance", "Life & Annuity Insurance"),
-    "insurance-diversified": ("Insurance & Reinsurance", "Multi-Line Insurance"),
-    "insurance-brokers": ("Insurance & Reinsurance", "Insurance Brokers & Risk Advisory"),
-    "insurance-specialty": ("Insurance & Reinsurance", "Specialty & Reinsurance"),
-    "insurance-reinsurance": ("Insurance & Reinsurance", "Specialty & Reinsurance"),
-    # Real Estate & Homebuilders
-    "residential-construction": ("Homebuilders & Building Products", "US Homebuilders & Communities"),
-    "building-products-equipment": ("Homebuilders & Building Products", "HVAC, Building Products & Fixtures"),
-    "building-materials": ("Homebuilders & Building Products", "Aggregates, Cement & Construction Materials"),
-    "engineering-construction": ("Infrastructure & Civil Engineering", "Heavy Civil, Grid & Infra EPC"),
-    "reit-industrial": ("Real Estate & REITs", "Industrial & Logistics REITs"),
-    "reit-specialty": ("Real Estate & REITs", "Data Center, Tower & Specialty REITs"),
-    "reit-residential": ("Real Estate & REITs", "Residential & Apartment REITs"),
-    "reit-retail": ("Real Estate & REITs", "Retail & Shopping Center REITs"),
-    "reit-healthcare-facilities": ("Real Estate & REITs", "Healthcare & Senior Housing REITs"),
-    "reit-office": ("Real Estate & REITs", "Office & Commercial REITs"),
-    "reit-hotel-motel": ("Real Estate & REITs", "Hotel & Lodging REITs"),
-    "reit-mortgage": ("Real Estate & REITs", "Mortgage REITs (mREITs)"),
-    "reit-diversified": ("Real Estate & REITs", "Diversified REITs"),
-    "real-estate-services": ("Real Estate & REITs", "Real Estate Brokerage & Services"),
-    "real-estate-development": ("Real Estate & REITs", "Real Estate Development"),
-    # Energy, Oil, Gas & Uranium
-    "oil-gas-integrated": ("Oil, Gas & LNG Energy", "Integrated Oil & Gas Majors"),
-    "oil-gas-e-p": ("Oil, Gas & LNG Energy", "Oil & Gas Exploration & Production"),
-    "oil-gas-midstream": ("Oil, Gas & LNG Energy", "Pipelines, Storage & LNG Midstream"),
-    "oil-gas-equipment-services": ("Oil, Gas & LNG Energy", "Oilfield Services & Drilling"),
-    "oil-gas-refining-marketing": ("Oil, Gas & LNG Energy", "Refining & Fuel Marketing"),
-    "oil-gas-drilling": ("Oil, Gas & LNG Energy", "Offshore & Land Drilling"),
-    "uranium": ("AI Power & Nuclear Grid", "Nuclear Power & Uranium"),
-    "thermal-coal": ("Metals, Mining & Critical Minerals", "Metallurgical & Thermal Coal"),
-    "coking-coal": ("Metals, Mining & Critical Minerals", "Metallurgical & Thermal Coal"),
-    # Metals, Mining & Chemicals
-    "gold": ("Metals, Mining & Critical Minerals", "Gold & Precious Metal Miners"),
-    "silver": ("Metals, Mining & Critical Minerals", "Silver & Precious Metal Miners"),
-    "other-precious-metals-mining": ("Metals, Mining & Critical Minerals", "Silver & Precious Metal Miners"),
-    "copper": ("Metals, Mining & Critical Minerals", "Copper & Base Metal Miners"),
-    "steel": ("Metals, Mining & Critical Minerals", "Steel & Alloy Producers"),
-    "aluminum": ("Metals, Mining & Critical Minerals", "Aluminum & Industrial Metals"),
-    "other-industrial-metals-mining": ("Metals, Mining & Critical Minerals", "Lithium, Rare Earths & Battery Metals"),
-    "specialty-chemicals": ("Chemicals & Agricultural Inputs", "Specialty & Electronic Chemicals"),
-    "chemicals": ("Chemicals & Agricultural Inputs", "Commodity & Industrial Chemicals"),
-    "agricultural-inputs": ("Chemicals & Agricultural Inputs", "Fertilizers & Crop Protection"),
-    # Retail, Apparel, Luxury & QSR
-    "discount-stores": ("Retail & Consumer Brands", "Big-Box & Discount Retailers"),
-    "home-improvement-retail": ("Retail & Consumer Brands", "Home Improvement & Furnishings"),
-    "apparel-retail": ("Retail & Consumer Brands", "Apparel & Specialty Retail"),
-    "apparel-manufacturing": ("Retail & Consumer Brands", "Activewear, Apparel & Accessories"),
-    "footwear-accessories": ("Retail & Consumer Brands", "Footwear & Performance Brands"),
-    "department-stores": ("Retail & Consumer Brands", "Department Stores & Omnichannel"),
-    "specialty-retail": ("Retail & Consumer Brands", "Specialty & Niche Retail"),
-    "luxury-goods": ("Retail & Consumer Brands", "Luxury, Jewelry & Watches"),
-    "furnishings-fixtures-appliances": ("Retail & Consumer Brands", "Home Furnishings & Appliances"),
-    "restaurants": ("Restaurants & Foodservice", "Fast Casual, QSR & Dining Chains"),
-    # Food, Beverages & Staples
-    "beverages-non-alcoholic": ("Consumer Staples & Beverages", "Energy Drinks & Non-Alcoholic Beverages"),
-    "beverages-brewers": ("Consumer Staples & Beverages", "Brewers, Spirits & Wine"),
-    "beverages-wineries-distilleries": ("Consumer Staples & Beverages", "Brewers, Spirits & Wine"),
-    "packaged-foods": ("Consumer Staples & Beverages", "Packaged Foods & Snacks"),
-    "confectioners": ("Consumer Staples & Beverages", "Packaged Foods & Snacks"),
-    "farm-products": ("Consumer Staples & Beverages", "Agribusiness & Protein Producers"),
-    "household-personal-products": ("Consumer Staples & Beverages", "Household & Beauty Products"),
-    "grocery-stores": ("Consumer Staples & Beverages", "Grocery & Supermarkets"),
-    "tobacco": ("Consumer Staples & Beverages", "Tobacco & Nicotine Alternatives"),
-    # Travel, Airlines & Logistics
-    "airlines": ("Airlines, Travel & Hospitality", "Commercial Airlines"),
-    "resorts-casinos": ("Airlines, Travel & Hospitality", "Resorts, Casinos & Gaming"),
-    "lodging": ("Airlines, Travel & Hospitality", "Hotels & Lodging"),
-    "travel-services": ("Airlines, Travel & Hospitality", "Online Travel & Cruise Lines"),
-    "railroads": ("Transport, Freight & Logistics", "Class-I Freight Railroads"),
-    "integrated-freight-logistics": ("Transport, Freight & Logistics", "Parcel, Air Freight & 3PL Logistics"),
-    "trucking": ("Transport, Freight & Logistics", "Trucking & LTL Carriers"),
-    "marine-shipping": ("Transport, Freight & Logistics", "Marine Shipping & Tankers"),
-    # Telecom, Media & Business Services
-    "telecom-services": ("Networking & Telecom Infra", "Wireless & Fiber Telecom Carriers"),
-    "entertainment": ("Streaming, Media & Advertising", "Streaming, Studios & Live Events"),
-    "broadcasting": ("Streaming, Media & Advertising", "TV Broadcasting & Radio"),
-    "advertising-agencies": ("Streaming, Media & Advertising", "AdTech & Marketing Agencies"),
-    "publishing": ("Streaming, Media & Advertising", "Digital Publishing & Information"),
-    "waste-management": ("Water & Environmental Infra", "Waste Management & Recycling"),
-    "pollution-treatment-controls": ("Water & Environmental Infra", "Water Treatment & Environmental Tech"),
-    "specialty-business-services": ("Commercial & Business Services", "B2B Outsourcing & Specialty Services"),
-    "staffing-employment-services": ("Commercial & Business Services", "Staffing & Workforce Solutions"),
-    "security-protection-services": ("Commercial & Business Services", "Physical Security & Fleet Safety"),
-    "rental-leasing-services": ("Commercial & Business Services", "Equipment & Fleet Leasing"),
-    "consulting-services": ("Commercial & Business Services", "Management & Technical Consulting"),
-    "education-training-services": ("EdTech & Consumer Services", "Education & Digital Learning"),
-    "personal-services": ("EdTech & Consumer Services", "Consumer & Wellness Services"),
-    "packaging-containers": ("Packaging & Paper Products", "Sustainable Packaging & Containers"),
-    "paper-paper-products": ("Packaging & Paper Products", "Paper & Forest Products"),
-}
+def split_core_and_body(text: str):
+    """Extracts first 2 sentences (core business definition) separately from secondary boilerplate."""
+    clean = re.sub(r"\s+", " ", (text or "").lower()).strip()
+    sentences = re.split(r"(?<=[.!?])\s+", clean)
+    core = " ".join(sentences[:2])
+    body = " ".join(sentences[2:])
+    return core, body
+
+
+def score_phrase_match(core_text: str, body_text: str, phrase: str, weight: int) -> float:
+    if len(phrase) <= 4 and phrase.isalpha():
+        pat = rf"\b{re.escape(phrase)}\b"
+        if re.search(pat, core_text):
+            return weight * 3.0
+        if re.search(pat, body_text):
+            return weight * 1.0
+        return 0.0
+    if phrase in core_text:
+        return weight * 3.0
+    if phrase in body_text:
+        return weight * 1.0
+    return 0.0
 
 
 def classify_stock_smart(sym: str, nasdaq_meta: dict, profile: dict):
-    """Classifies a stock using its business summary, Yahoo industryKey, and NASDAQ metadata."""
-    ik = (profile or {}).get("ik", "")
-    summary = (profile or {}).get("sum", "").lower()
+    """Classifies each stock by actual business nature (LLM -> Core-Business NLP Scorer -> IndustryKey)."""
+    prof = profile or {}
+
+    # 1. If Gemini LLM has semantically verified this company's business nature, use it directly
+    if prof.get("llm_v") == 1 and prof.get("ai_t") and prof.get("ai_s"):
+        return (prof["ai_t"], prof["ai_s"])
+
+    ik = prof.get("ik", "")
+    summary = prof.get("sum", "")
+    name = (nasdaq_meta or {}).get("name", "")
     sec = (nasdaq_meta or {}).get("sector", "").lower()
     ind = (nasdaq_meta or {}).get("industry", "").lower()
-    name = (nasdaq_meta or {}).get("name", "").lower()
-    blob = f"{name} {summary}"
 
-    # 1. High-precision thematic overrides from actual business description (longBusinessSummary)
-    if summary:
-        # AI Software, Conversational AI & Data Analytics (catches BNAI, SOUN, BBAI, PLTR, etc.)
-        if ik in ("software-application", "software-infrastructure", "information-technology-services", "internet-content-information", ""):
-            if has_kw(blob, ("conversational ai", "ai avatar", "generative ai", "ai agent", "virtual assistant", "voice ai", "customer engagement")):
-                return ("AI Software & Agents", "Conversational AI & Enterprise Agents")
-            if has_kw(blob, ("artificial intelligence", "machine learning", "large language model", "llm", "predictive analytics", "data lake", "data warehouse")):
-                return ("AI Software & Agents", "AI Data, Analytics & Decision Platforms")
-            if has_kw(blob, ("cybersecurity", "zero trust", "endpoint security", "threat detection", "cloud security", "identity management", "firewall")):
-                return ("Cloud, Cybersecurity & DevOps", "Cybersecurity & Zero Trust")
+    # 2. Core-Business Weighted NLP Scoring (weights first 2 sentences 3x over boilerplate)
+    core_text, body_text = split_core_and_body(f"{name}. {summary}")
+    best_pair = None
+    best_score = 0.0
 
-        # AI Healthcare & Precision Biotech (catches ABSI, RXRX, TEM, etc.)
-        if ik in ("biotechnology", "diagnostics-research", "health-information-services") or "biotech" in ind:
-            if has_kw(blob, ("artificial intelligence", "machine learning", "ai-driven", "generative ai", "computational biology")):
-                return ("Biotech & Drug Discovery", "AI Drug Discovery & Genomics")
-            if has_kw(blob, ("glp-1", "obesity", "metabolic", "endocrine", "peptide", "diabetes")):
-                return ("Biotech & Drug Discovery", "Metabolic, GLP-1 & Endocrine Biotech")
-            if has_kw(blob, ("oncology", "cancer", "tumor", "immuno-oncology", "car-t", "antibody-drug")):
-                return ("Biotech & Drug Discovery", "Oncology & Targeted Therapies")
-            if has_kw(blob, ("gene therapy", "gene editing", "crispr", "mrna", "rna", "rare disease", "orphan")):
-                return ("Biotech & Drug Discovery", "Gene Editing, RNA & Rare Disease")
+    for rule in SCORED_SUBTHEMES:
+        if ik and rule["allowed_ik"] and ik not in rule["allowed_ik"]:
+            continue
+        score = 0.0
+        for phrase, weight in rule["phrases"].items():
+            score += score_phrase_match(core_text, body_text, phrase, weight)
+        if score >= rule["threshold"] and score > best_score:
+            best_score = score
+            best_pair = (rule["theme"], rule["subtheme"])
 
-        # SpaceTech, Satellites & Drones (catches RKLB, ASTS, LUNR, AVAV, KTOS, RCAT, JOBY, etc.)
-        if has_kw(blob, ("satellite", "launch vehicle", "orbital", "lunar", "spacecraft", "space exploration", "earth observation")):
-            return ("Aerospace, Defense & SpaceTech", "SpaceTech & Satellite Communications")
-        if has_kw(blob, ("unmanned aerial", "drone", "uav", "autonomous defense", "evtol", "electric vertical takeoff")):
-            return ("Aerospace, Defense & SpaceTech", "Drones, UAVs & eVTOL Mobility")
+    if best_pair:
+        return best_pair
 
-        # Quantum Computing & Robotics
-        if has_kw(blob, ("quantum computing", "quantum computer", "qubit", "quantum annealing", "quantum cryptography")):
-            return ("Quantum & Robotics", "Quantum Computing")
-        if has_kw(blob, ("humanoid", "autonomous robot", "warehouse automation", "surgical robot", "robotic system")):
-            return ("Quantum & Robotics", "Robotics & Warehouse Automation")
-
-        # Nuclear, Uranium & Grid Cooling
-        if has_kw(blob, ("nuclear", "uranium", "small modular reactor", "smr", "nuclear fuel")):
-            return ("AI Power & Nuclear Grid", "Nuclear Power & Uranium")
-        if has_kw(blob, ("liquid cooling", "thermal management", "data center power", "switchgear", "transformer")):
-            return ("AI Power & Nuclear Grid", "Grid Transformers, Switchgear & Cooling")
-
-        # Crypto, Bitcoin Miners & Digital Assets
-        if has_kw(blob, ("bitcoin mining", "cryptocurrency", "digital asset", "blockchain", "crypto exchange", "stablecoin")):
-            return ("Fintech, Payments & Crypto", "Crypto, Bitcoin Miners & Digital Assets")
-
-        # Lithium, Rare Earths & Critical Minerals (catches CRML, ALB, MP, LAC, etc.)
-        if has_kw(blob, ("lithium", "rare earth", "critical mineral", "cobalt", "graphite", "battery metal")):
-            return ("Metals, Mining & Critical Minerals", "Lithium, Rare Earths & Battery Metals")
-
-        # Data Center REITs & Neoclouds
-        if has_kw(blob, ("data center", "colocation", "hyperscale", "gpu cloud", "high-performance computing")):
-            return ("Cloud, Cybersecurity & DevOps", "Data Centers & AI Cloud Infra")
-
-    # 2. Direct Yahoo Finance granular industryKey mapping (145+ industries)
+    # 3. Granular Yahoo Finance industryKey (145+ specific industries)
     if ik in YF_INDUSTRY_MAP:
         return YF_INDUSTRY_MAP[ik]
 
-    # 3. Fallback to NASDAQ metadata before a ticker's profile is cached
-    if any(k in name for k in ("solar", "photovoltaic")):
+    # 4. Fallback to NASDAQ metadata
+    name_l = name.lower()
+    if any(k in name_l for k in ("solar", "photovoltaic")):
         return ("Clean Energy & Solar", "Solar Modules, Inverters & Storage")
-    if any(k in name for k in ("quantum",)):
+    if "quantum" in name_l:
         return ("Quantum & Robotics", "Quantum Computing")
-    if any(k in name for k in ("nuclear", "uranium")):
+    if any(k in name_l for k in ("nuclear", "uranium")):
         return ("AI Power & Nuclear Grid", "Nuclear Power & Uranium")
-    if any(k in name for k in ("bitcoin", "blockchain", "crypto")):
+    if any(k in name_l for k in ("bitcoin", "blockchain", "crypto")):
         return ("Fintech, Payments & Crypto", "Crypto, Bitcoin Miners & Digital Assets")
 
     if "health" in sec or "biotech" in ind or "pharmaceutical" in ind or "medical" in ind:
@@ -532,7 +800,7 @@ def fetch_us_batch_metrics(symbols: list, mapped_symbols: set):
 
 def build_dashboard_json():
     themes_df = pd.read_csv(THEMES_FILE)
-    themes_df["Theme"] = themes_df["Theme"].str.strip()
+    themes_df["Theme"] = themes_df["Theme"].str.strip().map(lambda t: THEME_ALIAS_MAP.get(t, t))
     themes_df["SubTheme"] = themes_df["SubTheme"].str.strip()
     themes_df["Symbol"] = themes_df["Symbol"].str.strip().str.upper()
 
@@ -548,7 +816,6 @@ def build_dashboard_json():
 
     stock_metrics, latest_bar_date = fetch_us_batch_metrics(all_symbols, mapped_symbols)
 
-    # Enrich unmapped qualifying stocks with Yahoo Finance business descriptions (sorted by highest 50D $Vol first)
     unmapped_by_dv = sorted(
         [s for s in stock_metrics.keys() if s not in mapped_symbols],
         key=lambda s: stock_metrics[s]["avg_dv_50d_m"],
@@ -557,6 +824,7 @@ def build_dashboard_json():
     profiles_cache = load_profiles_cache()
     if INCLUDE_ALL_US_ABOVE_20M:
         profiles_cache = enrich_profiles_cache(unmapped_by_dv, profiles_cache)
+        profiles_cache = classify_with_gemini_llm(unmapped_by_dv, nasdaq_meta_map, profiles_cache)
 
     if is_market_hours:
         source_label = "10m Intraday • US Market Live ($20M+ 50D Vol)"
@@ -568,7 +836,6 @@ def build_dashboard_json():
     hierarchy = {}
     all_unique_loaded = {}
 
-    # 1. Manual themes.csv overrides first
     for _, row in themes_df.iterrows():
         t_name = row["Theme"]
         s_name = row["SubTheme"]
@@ -577,7 +844,6 @@ def build_dashboard_json():
             hierarchy.setdefault(t_name, {}).setdefault(s_name, {})[sym] = stock_metrics[sym]
             all_unique_loaded[sym] = stock_metrics[sym]
 
-    # 2. Smart classification for all remaining stocks with >= $20M 50-day avg dollar volume
     if INCLUDE_ALL_US_ABOVE_20M:
         for sym in unmapped_by_dv:
             m = stock_metrics[sym]
