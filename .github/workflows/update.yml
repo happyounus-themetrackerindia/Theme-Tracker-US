@@ -1,0 +1,38 @@
+name: Update US Theme Tracker Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 10 mins covering 09:30 - 16:00 ET across both EST and EDT (13:30 - 21:00 UTC), Mon-Fri
+    - cron: "*/10 13-21 * * 1-5"
+    # Post-close EOD settlement runs (16:30 EDT / 16:30 EST), Mon-Fri
+    - cron: "30 20,21 * * 1-5"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas requests yfinance
+
+      - name: Fetch US market data & build JSON
+        run: python update_data.py
+
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "chore: update US theme data"
+          git push
