@@ -2,6 +2,7 @@ import json
 import os
 import re
 import time
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -18,13 +19,18 @@ THEMES_FILE = "themes.csv"
 INCLUDE_ALL_US_ABOVE_20M = True
 MIN_AVG_DOLLAR_VOL_50D = 20_000_000  # $20 Million 50-day average daily dollar volume
 PREFILTER_MIN_DOLLAR_VOL = 4_000_000  # Wide $4M single-day pre-filter
-MAX_NEW_PROFILES_PER_RUN = 900       # Fetches up to 900 new business summaries per run & caches permanently
-MAX_LLM_BATCHES_PER_RUN = 15         # Up to 900 stocks (15 x 60) classified by Gemini per run & cached permanently
+MAX_NEW_PROFILES_PER_RUN = 900       # Fetches up to 900 missing business summaries per run
+MAX_LLM_BATCHES_PER_RUN = 18         # Up to 1,080 stocks (18 x 60) classified by Gemini per run
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
     "Referer": "https://www.nasdaq.com/",
+}
+
+WIKI_HEADERS = {
+    "User-Agent": "USThemeTrackerBot/1.0 (https://github.com/; market-research)",
+    "Accept": "application/json",
 }
 
 THEME_ALIAS_MAP = {
@@ -36,7 +42,9 @@ THEME_ALIAS_MAP = {
     "MedTech & Healthcare Services": "MedTech & Surgical Robotics",
     "Banking & Capital Markets": "Banking & Institutional Finance",
     "Fintech Payments & Crypto": "Fintech, Payments & Crypto",
-    "Consumer Internet & E-Commerce": "Consumer Internet & Digital Media",
+    "Consumer Internet & E-Commerce": "E-Commerce & Consumer Internet",
+    "Consumer Internet & Digital Media": "E-Commerce & Consumer Internet",
+    "E-Commerce & Marketplaces": "E-Commerce & Consumer Internet",
     "Media Gaming & Streaming": "Streaming, Media & Advertising",
     "Retail & Consumer Discretionary": "Retail & Consumer Brands",
     "Restaurants & Consumer Staples": "Consumer Staples & Beverages",
@@ -48,11 +56,23 @@ THEME_ALIAS_MAP = {
     "Telecom & Insurance": "Networking & Telecom Infra",
 }
 
-# 145+ Yahoo Finance granular industryKey -> (Theme, SubTheme) baseline priors
+SUBTHEME_ALIAS_MAP = {
+    "Endpoint & Cloud Security": "Cloud SASE & Network Security",
+    "Cloud, SASE & Network Security": "Cloud SASE & Network Security",
+    "Identity & Zero Trust": "Endpoint Identity & Data Security",
+    "Endpoint, Identity & Data Security": "Endpoint Identity & Data Security",
+    "AI Data, Analytics & Decision Platforms": "AI Data, Analytics & Observability",
+    "AI Servers, Storage & Peripherals": "Memory, Storage & AI Servers",
+    "SpaceTech & Satellite Communications": "SpaceTech, Launch & Satellites",
+    "Grid Transformers, Switchgear & Cooling": "Data Center Cooling, Transformers & Grid Gear",
+    "AI Drug Discovery & Genomics": "AI Drug Discovery & Precision Genomics",
+    "Crypto, Bitcoin Miners & Digital Assets": "Crypto, Bitcoin Miners & Digital Assets",
+}
+
 YF_INDUSTRY_MAP = {
     "semiconductors": ("Semiconductors & AI Hardware", "Chip Designers & Fabless Semis"),
     "semiconductor-equipment-materials": ("Semiconductors & AI Hardware", "Foundries & Wafer Fab Equipment"),
-    "computer-hardware": ("Semiconductors & AI Hardware", "AI Servers, Storage & Peripherals"),
+    "computer-hardware": ("Semiconductors & AI Hardware", "Memory, Storage & AI Servers"),
     "electronic-components": ("Semiconductors & AI Hardware", "Electronic Components & PCBs"),
     "scientific-technical-instruments": ("Semiconductors & AI Hardware", "Sensors, Optics & Test Instruments"),
     "communication-equipment": ("Networking & Telecom Infra", "Optical & AI Networking Gear"),
@@ -60,8 +80,8 @@ YF_INDUSTRY_MAP = {
     "software-infrastructure": ("Cloud & Data Center Infra", "Cloud Infra, DevOps & Observability"),
     "software-application": ("Enterprise Software & SaaS", "Vertical & Enterprise SaaS"),
     "information-technology-services": ("IT Consulting & Digital Engineering", "IT Services & Cloud Integration"),
-    "internet-content-information": ("Consumer Internet & Digital Media", "Search, Social & Digital Platforms"),
-    "internet-retail": ("E-Commerce & Marketplaces", "Online Retail & Marketplaces"),
+    "internet-content-information": ("E-Commerce & Consumer Internet", "Search, Social & Digital Platforms"),
+    "internet-retail": ("E-Commerce & Consumer Internet", "Online Marketplaces & E-Commerce"),
     "electronic-gaming-multimedia": ("Gaming & Interactive Entertainment", "Video Games & Interactive Media"),
     "biotechnology": ("Biotech & Drug Discovery", "Clinical & Specialty Biotech"),
     "drug-manufacturers-general": ("Pharmaceuticals & Therapeutics", "Large-Cap & Global Pharma"),
@@ -81,7 +101,7 @@ YF_INDUSTRY_MAP = {
     "utilities-regulated-gas": ("Power, Grid & Utilities", "Gas Distribution Utilities"),
     "utilities-regulated-water": ("Water & Environmental Infra", "Water Utilities & Treatment"),
     "solar": ("Clean Energy & Solar", "Solar Modules, Inverters & Storage"),
-    "electrical-equipment-parts": ("AI Power & Nuclear Grid", "Grid Transformers, Switchgear & Cooling"),
+    "electrical-equipment-parts": ("AI Power & Nuclear Grid", "Data Center Cooling, Transformers & Grid Gear"),
     "specialty-industrial-machinery": ("Industrial Automation & Machinery", "Specialty Industrial Machinery"),
     "farm-heavy-construction-machinery": ("Industrial Automation & Machinery", "Heavy Construction & Ag Machinery"),
     "tools-accessories": ("Industrial Automation & Machinery", "Industrial Tools & Hardware"),
@@ -182,32 +202,40 @@ YF_INDUSTRY_MAP = {
     "paper-paper-products": ("Packaging & Paper Products", "Paper & Forest Products"),
 }
 
-# Domain-scored thematic rules: evaluates Core Business (first 2 sentences = 3x weight) vs Body Text (1x weight)
+# Comprehensive business-nature rules across all major themes (first 2 sentences weighted 3x)
 SCORED_SUBTHEMES = [
+    # 1. Cybersecurity
     {
         "theme": "Cybersecurity",
-        "subtheme": "Cloud, SASE & Network Security",
-        "allowed_ik": {"software-application", "software-infrastructure", "communication-equipment", "information-technology-services", ""},
+        "subtheme": "Cloud SASE & Network Security",
+        "allowed_ik": {"software-application", "software-infrastructure", "communication-equipment", "internet-content-information", ""},
         "phrases": {
-            "cybersecurity": 8, "cloud-based security": 10, "cloud security": 9, "network security": 8,
+            "cybersecurity": 8, "cloud-based security": 10, "cloud security": 9, "security cloud": 10,
+            "converged security": 10, "security and networking": 10, "network security": 9,
             "sase": 10, "secure access service edge": 10, "security service edge": 10, "casb": 10,
-            "cloud access security": 10, "zero trust": 9, "firewall": 8, "web application firewall": 9,
-            "ddos": 8, "secure web gateway": 9, "application security": 7, "threat prevention": 7,
+            "cloud access security": 10, "zero trust": 9, "zero-trust": 9, "ztna": 10,
+            "firewall": 8, "web application firewall": 9, "ddos": 8, "secure web gateway": 9,
+            "application security": 8, "api security": 9, "email security": 9, "web security": 8,
+            "threat prevention": 8, "intrusion prevention": 8, "application delivery controller": 9,
+            "netskope": 10, "zscaler": 10, "cloudflare": 9, "palo alto networks": 10, "fortinet": 10,
         },
-        "threshold": 7,
+        "threshold": 8,
     },
     {
         "theme": "Cybersecurity",
-        "subtheme": "Endpoint, Identity & Data Security",
-        "allowed_ik": {"software-application", "software-infrastructure", "information-technology-services", ""},
+        "subtheme": "Endpoint Identity & Data Security",
+        "allowed_ik": {"software-application", "software-infrastructure", ""},
         "phrases": {
             "endpoint security": 10, "endpoint protection": 9, "threat detection": 8, "threat intelligence": 8,
             "identity security": 10, "identity and access": 9, "identity governance": 9, "privileged access": 10,
-            "data loss prevention": 10, "data security": 8, "vulnerability management": 9,
-            "siem": 9, "xdr": 9, "ransomware": 8, "malware": 8, "cyber defense": 8,
+            "data loss prevention": 10, "data security": 8, "cyber resilience": 10, "cyber safety": 10,
+            "vulnerability management": 9, "attack surface": 9, "siem": 9, "xdr": 9, "secops": 9,
+            "ransomware": 8, "malware": 8, "cyber defense": 8, "information security": 8,
+            "sailpoint": 10, "rubrik": 10, "commvault": 9, "qualys": 10, "tenable": 10, "varonis": 10,
         },
-        "threshold": 7,
+        "threshold": 8,
     },
+    # 2. AI Software & Agents
     {
         "theme": "AI Software & Agents",
         "subtheme": "Conversational AI & Enterprise Agents",
@@ -231,16 +259,18 @@ SCORED_SUBTHEMES = [
         },
         "threshold": 7,
     },
+    # 3. Cloud & Data Center Infra
     {
         "theme": "Cloud & Data Center Infra",
         "subtheme": "AI Neoclouds & Data Centers",
         "allowed_ik": {"software-infrastructure", "reit-specialty", "information-technology-services", "computer-hardware", "utilities-independent-power-producers", ""},
         "phrases": {
             "data center": 8, "colocation": 9, "hyperscale": 8, "gpu cloud": 10,
-            "ai infrastructure": 8, "high-performance computing": 8, "ai cloud": 9,
+            "ai infrastructure": 8, "high-performance computing": 8, "ai cloud": 9, "coreweave": 10,
         },
         "threshold": 8,
     },
+    # 4. Semiconductors & AI Hardware
     {
         "theme": "Semiconductors & AI Hardware",
         "subtheme": "AI Networking, Optics & Interconnects",
@@ -252,6 +282,17 @@ SCORED_SUBTHEMES = [
         },
         "threshold": 8,
     },
+    {
+        "theme": "Semiconductors & AI Hardware",
+        "subtheme": "Foundries & Wafer Fab Equipment",
+        "allowed_ik": {"semiconductors", "semiconductor-equipment-materials", "electronic-components", ""},
+        "phrases": {
+            "wafer fabrication": 10, "lithography": 10, "semiconductor equipment": 10,
+            "foundry": 9, "etch": 8, "deposition": 8, "semiconductor packaging": 9, "osat": 10,
+        },
+        "threshold": 8,
+    },
+    # 5. Aerospace, Defense & SpaceTech
     {
         "theme": "Aerospace, Defense & SpaceTech",
         "subtheme": "SpaceTech, Launch & Satellites",
@@ -272,6 +313,7 @@ SCORED_SUBTHEMES = [
         },
         "threshold": 8,
     },
+    # 6. Quantum & Robotics
     {
         "theme": "Quantum & Robotics",
         "subtheme": "Quantum Computing",
@@ -292,6 +334,7 @@ SCORED_SUBTHEMES = [
         },
         "threshold": 8,
     },
+    # 7. AI Power & Nuclear Grid
     {
         "theme": "AI Power & Nuclear Grid",
         "subtheme": "Nuclear Power & Uranium",
@@ -312,6 +355,18 @@ SCORED_SUBTHEMES = [
         },
         "threshold": 8,
     },
+    # 8. Clean Energy & Solar
+    {
+        "theme": "Clean Energy & Solar",
+        "subtheme": "Solar Modules, Inverters & Storage",
+        "allowed_ik": {"solar", "electrical-equipment-parts", "utilities-renewable", "semiconductors", ""},
+        "phrases": {
+            "solar": 8, "photovoltaic": 10, "microinverter": 10, "energy storage": 9,
+            "battery storage": 9, "fuel cell": 9, "green hydrogen": 9,
+        },
+        "threshold": 8,
+    },
+    # 9. Biotech & Drug Discovery
     {
         "theme": "Biotech & Drug Discovery",
         "subtheme": "AI Drug Discovery & Precision Genomics",
@@ -352,6 +407,18 @@ SCORED_SUBTHEMES = [
         },
         "threshold": 7,
     },
+    # 10. Digital Health & HealthTech
+    {
+        "theme": "Digital Health & HealthTech",
+        "subtheme": "Healthcare IT & Telemedicine",
+        "allowed_ik": {"health-information-services", "software-application", "drug-manufacturers-specialty-generic", "medical-care-facilities", ""},
+        "phrases": {
+            "telehealth": 10, "telemedicine": 10, "virtual care": 9, "digital health": 9,
+            "electronic health record": 10, "clinical workflow": 8, "healthcare software": 9,
+        },
+        "threshold": 8,
+    },
+    # 11. Fintech, Payments & Crypto
     {
         "theme": "Fintech, Payments & Crypto",
         "subtheme": "Crypto, Bitcoin Miners & Digital Assets",
@@ -362,6 +429,28 @@ SCORED_SUBTHEMES = [
         },
         "threshold": 8,
     },
+    {
+        "theme": "Fintech, Payments & Crypto",
+        "subtheme": "Neobanks, BNPL & Digital Lending",
+        "allowed_ik": {"credit-services", "banks-regional", "software-application", "capital-markets", ""},
+        "phrases": {
+            "neobank": 10, "digital bank": 9, "buy now, pay later": 10, "buy now pay later": 10,
+            "bnpl": 10, "lending platform": 9, "personal loans": 8, "sofi": 10, "affirm": 10, "upstart": 10,
+        },
+        "threshold": 8,
+    },
+    # 12. E-Commerce & Consumer Internet
+    {
+        "theme": "E-Commerce & Consumer Internet",
+        "subtheme": "Gig Economy, Delivery & Mobility Apps",
+        "allowed_ik": {"software-application", "internet-content-information", "travel-services", ""},
+        "phrases": {
+            "ridesharing": 10, "ride-hailing": 10, "food delivery": 10, "on-demand delivery": 9,
+            "short-term rental": 10, "vacation rental": 9, "uber": 10, "doordash": 10, "airbnb": 10,
+        },
+        "threshold": 8,
+    },
+    # 13. Metals, Mining & Critical Minerals
     {
         "theme": "Metals, Mining & Critical Minerals",
         "subtheme": "Lithium, Rare Earths & Battery Metals",
@@ -391,60 +480,106 @@ def save_profiles_cache(cache: dict):
         json.dump(cache, f)
 
 
-def fetch_single_yf_profile(sym: str):
-    """Fetches Yahoo Finance granular industryKey, sectorKey, and longBusinessSummary."""
+def fetch_wikipedia_summary(company_name: str) -> str:
+    """Fetches a concise company overview from Wikipedia when Yahoo Finance summary is blank."""
+    if not company_name:
+        return ""
+    clean = re.sub(
+        r"\b(Inc\.?|Corp\.?|Corporation|Ltd\.?|Limited|PLC|Holdings?|Group|Co\.?|Class [A-Z]|Common Stock|Ordinary Shares)\b",
+        "",
+        company_name,
+        flags=re.IGNORECASE,
+    )
+    clean = re.sub(r"[,().]", " ", clean)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if len(clean) < 3:
+        return ""
+
+    try:
+        slug = urllib.parse.quote(clean.replace(" ", "_"))
+        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{slug}"
+        resp = requests.get(url, headers=WIKI_HEADERS, timeout=6)
+        if resp.status_code == 200:
+            data = resp.json()
+            if data.get("type") == "standard":
+                extract = str(data.get("extract") or "").strip()
+                if len(extract) > 40:
+                    return extract[:900]
+    except Exception:
+        pass
+    return ""
+
+
+def fetch_single_yf_profile(sym: str, nasdaq_name: str):
+    """Fetches Yahoo Finance industryKey & summary, falling back to Wikipedia if summary is blank."""
     try:
         info = yf.Ticker(sym).info or {}
         summary = str(info.get("longBusinessSummary") or "").strip()
         ind_key = str(info.get("industryKey") or "").strip().lower()
         sec_key = str(info.get("sectorKey") or "").strip().lower()
-        if summary or ind_key:
-            return sym, {
-                "ik": ind_key,
-                "sk": sec_key,
-                "sum": summary[:1100],
-            }
+        best_name = str(info.get("longName") or info.get("shortName") or nasdaq_name or "").strip()
+
+        if not summary:
+            summary = fetch_wikipedia_summary(best_name)
+
+        return sym, {
+            "ik": ind_key,
+            "sk": sec_key,
+            "sum": summary[:1100],
+        }
     except Exception:
-        pass
-    return sym, None
+        summary = fetch_wikipedia_summary(nasdaq_name)
+        return sym, {"ik": "", "sk": "", "sum": summary[:1100]} if summary else None
 
 
-def enrich_profiles_cache(symbols_by_liquidity: list, cache: dict):
-    """Fetches missing business summaries in parallel and stores permanently in cache."""
-    missing = [s for s in symbols_by_liquidity if not cache.get(s, {}).get("sum") and not cache.get(s, {}).get("ik")]
+def enrich_profiles_cache(symbols_by_liquidity: list, nasdaq_meta_map: dict, cache: dict):
+    """Fetches missing business descriptions (retrying blank-summary stocks via Wikipedia fallback)."""
+    missing = [
+        s for s in symbols_by_liquidity
+        if not cache.get(s, {}).get("sum") and not cache.get(s, {}).get("wiki_checked")
+    ]
     if not missing:
         return cache
 
     batch = missing[:MAX_NEW_PROFILES_PER_RUN]
-    print(f"Fetching business descriptions for {len(batch)} new stocks ({len(cache)} cached)...")
+    print(f"Fetching business descriptions (Yahoo + Wikipedia) for {len(batch)} stocks...")
 
-    added = 0
+    updated = 0
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = {pool.submit(fetch_single_yf_profile, sym): sym for sym in batch}
+        futures = {
+            pool.submit(fetch_single_yf_profile, sym, nasdaq_meta_map.get(sym, {}).get("name", "")): sym
+            for sym in batch
+        }
         for fut in as_completed(futures):
             sym, profile = fut.result()
+            existing = cache.get(sym, {})
+            existing["wiki_checked"] = 1
             if profile:
-                existing = cache.get(sym, {})
-                existing.update(profile)
-                cache[sym] = existing
-                added += 1
+                if profile.get("ik"):
+                    existing["ik"] = profile["ik"]
+                if profile.get("sk"):
+                    existing["sk"] = profile["sk"]
+                if profile.get("sum"):
+                    existing["sum"] = profile["sum"]
+            cache[sym] = existing
+            updated += 1
 
-    if added > 0:
+    if updated > 0:
         save_profiles_cache(cache)
-        print(f"Saved {added} new business descriptions (total cached: {len(cache)})")
+        with_sum = sum(1 for v in cache.values() if v.get("sum"))
+        print(f"Updated {updated} profiles (total with full descriptions: {with_sum}/{len(cache)})")
     return cache
 
 
 def classify_with_gemini_llm(symbols_by_liquidity: list, nasdaq_meta_map: dict, cache: dict):
-    """Uses Gemini 3.5 Flash-Lite (when GEMINI_API_KEY secret is set) to semantically classify companies by business nature."""
+    """Uses Gemini 3.5 Flash-Lite (when GEMINI_API_KEY is set) to semantically classify companies."""
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         return cache
 
-    # Only classify tickers that have a summary/industry and haven't been LLM-verified yet
     to_classify = [
         s for s in symbols_by_liquidity
-        if cache.get(s) and cache[s].get("llm_v") != 1
+        if cache.get(s) and cache[s].get("llm_v") != 3
     ]
     if not to_classify:
         return cache
@@ -467,13 +602,13 @@ def classify_with_gemini_llm(symbols_by_liquidity: list, nasdaq_meta_map: dict, 
         for sym in batch:
             meta = nasdaq_meta_map.get(sym, {})
             prof = cache.get(sym, {})
-            desc = (prof.get("sum") or meta.get("industry") or "").replace("\n", " ")[:420]
+            desc = (prof.get("sum") or meta.get("industry") or "").replace("\n", " ")[:480]
             items_lines.append(f"{sym} | {meta.get('name', sym)} | {desc}")
 
         prompt = (
             "You are an institutional equity analyst. Classify each US stock into its SINGLE most accurate "
-            "Theme and SubTheme based strictly on what product or service generates its core business revenue "
-            "(ignore generic buzzwords like 'uses AI' if it is a bank, retailer, or biotech).\n\n"
+            "Theme and SubTheme based on the actual nature of its core product/service and your knowledge of "
+            "the public company (ignore generic buzzwords like 'uses AI' if it is a bank, retailer, or IT consultant).\n\n"
             "Pick ONLY from these exact Theme > SubTheme pairs:\n"
             f"{taxonomy_text}\n\n"
             "Return ONLY a JSON object mapping each ticker symbol to {\"t\": \"Theme\", \"s\": \"SubTheme\"}.\n\n"
@@ -506,7 +641,7 @@ def classify_with_gemini_llm(symbols_by_liquidity: list, nasdaq_meta_map: dict, 
                     if (t_val, s_val) in valid_set:
                         cache[sym_u]["ai_t"] = t_val
                         cache[sym_u]["ai_s"] = s_val
-                        cache[sym_u]["llm_v"] = 1
+                        cache[sym_u]["llm_v"] = 3
                         classified_count += 1
             time.sleep(0.5)
         except Exception as e:
@@ -520,7 +655,6 @@ def classify_with_gemini_llm(symbols_by_liquidity: list, nasdaq_meta_map: dict, 
 
 
 def split_core_and_body(text: str):
-    """Extracts first 2 sentences (core business definition) separately from secondary boilerplate."""
     clean = re.sub(r"\s+", " ", (text or "").lower()).strip()
     sentences = re.split(r"(?<=[.!?])\s+", clean)
     core = " ".join(sentences[:2])
@@ -547,9 +681,10 @@ def classify_stock_smart(sym: str, nasdaq_meta: dict, profile: dict):
     """Classifies each stock by actual business nature (LLM -> Core-Business NLP Scorer -> IndustryKey)."""
     prof = profile or {}
 
-    # 1. If Gemini LLM has semantically verified this company's business nature, use it directly
-    if prof.get("llm_v") == 1 and prof.get("ai_t") and prof.get("ai_s"):
-        return (prof["ai_t"], prof["ai_s"])
+    if prof.get("llm_v") == 3 and prof.get("ai_t") and prof.get("ai_s"):
+        t_ai = THEME_ALIAS_MAP.get(prof["ai_t"], prof["ai_t"])
+        s_ai = SUBTHEME_ALIAS_MAP.get(prof["ai_s"], prof["ai_s"])
+        return (t_ai, s_ai)
 
     ik = prof.get("ik", "")
     summary = prof.get("sum", "")
@@ -557,7 +692,6 @@ def classify_stock_smart(sym: str, nasdaq_meta: dict, profile: dict):
     sec = (nasdaq_meta or {}).get("sector", "").lower()
     ind = (nasdaq_meta or {}).get("industry", "").lower()
 
-    # 2. Core-Business Weighted NLP Scoring (weights first 2 sentences 3x over boilerplate)
     core_text, body_text = split_core_and_body(f"{name}. {summary}")
     best_pair = None
     best_score = 0.0
@@ -575,11 +709,9 @@ def classify_stock_smart(sym: str, nasdaq_meta: dict, profile: dict):
     if best_pair:
         return best_pair
 
-    # 3. Granular Yahoo Finance industryKey (145+ specific industries)
     if ik in YF_INDUSTRY_MAP:
         return YF_INDUSTRY_MAP[ik]
 
-    # 4. Fallback to NASDAQ metadata
     name_l = name.lower()
     if any(k in name_l for k in ("solar", "photovoltaic")):
         return ("Clean Energy & Solar", "Solar Modules, Inverters & Storage")
@@ -605,8 +737,8 @@ def classify_stock_smart(sym: str, nasdaq_meta: dict, profile: dict):
         if "software" in ind or "edp services" in ind:
             return ("Enterprise Software & SaaS", "Vertical & Enterprise SaaS")
         if "computer" in ind or "electronic" in ind:
-            return ("Semiconductors & AI Hardware", "AI Servers, Storage & Peripherals")
-        return ("Consumer Internet & Digital Media", "Search, Social & Digital Platforms")
+            return ("Semiconductors & AI Hardware", "Memory, Storage & AI Servers")
+        return ("E-Commerce & Consumer Internet", "Search, Social & Digital Platforms")
 
     if "financ" in sec or "bank" in ind or "insurance" in ind or "real estate" in sec:
         if "real estate" in sec or "reit" in ind:
@@ -648,7 +780,7 @@ def classify_stock_smart(sym: str, nasdaq_meta: dict, profile: dict):
         if "television" in ind or "movie" in ind or "entertainment" in ind:
             return ("Streaming, Media & Advertising", "Streaming, Studios & Live Events")
         if "catalog" in ind or "internet" in ind:
-            return ("E-Commerce & Marketplaces", "Online Retail & Marketplaces")
+            return ("E-Commerce & Consumer Internet", "Online Marketplaces & E-Commerce")
         return ("Retail & Consumer Brands", "Specialty & Niche Retail")
 
     if "staple" in sec or "food" in ind or "beverage" in ind or "tobacco" in ind:
@@ -664,7 +796,6 @@ def classify_stock_smart(sym: str, nasdaq_meta: dict, profile: dict):
 
 
 def fetch_us_candidate_tickers(mapped_symbols: set):
-    """Fetches active US stocks & ADRs along with NASDAQ metadata."""
     if not INCLUDE_ALL_US_ABOVE_20M:
         return [], {}
 
@@ -722,7 +853,6 @@ def fetch_us_candidate_tickers(mapped_symbols: set):
 
 
 def fetch_us_batch_metrics(symbols: list, mapped_symbols: set):
-    """Downloads 7 months of daily OHLCV and enforces >= $20M 50-day average dollar volume."""
     metrics = {}
     latest_bar_date = None
     chunk_size = 150
@@ -801,7 +931,7 @@ def fetch_us_batch_metrics(symbols: list, mapped_symbols: set):
 def build_dashboard_json():
     themes_df = pd.read_csv(THEMES_FILE)
     themes_df["Theme"] = themes_df["Theme"].str.strip().map(lambda t: THEME_ALIAS_MAP.get(t, t))
-    themes_df["SubTheme"] = themes_df["SubTheme"].str.strip()
+    themes_df["SubTheme"] = themes_df["SubTheme"].str.strip().map(lambda s: SUBTHEME_ALIAS_MAP.get(s, s))
     themes_df["Symbol"] = themes_df["Symbol"].str.strip().str.upper()
 
     mapped_symbols = set(themes_df["Symbol"].unique().tolist())
@@ -823,7 +953,7 @@ def build_dashboard_json():
     )
     profiles_cache = load_profiles_cache()
     if INCLUDE_ALL_US_ABOVE_20M:
-        profiles_cache = enrich_profiles_cache(unmapped_by_dv, profiles_cache)
+        profiles_cache = enrich_profiles_cache(unmapped_by_dv, nasdaq_meta_map, profiles_cache)
         profiles_cache = classify_with_gemini_llm(unmapped_by_dv, nasdaq_meta_map, profiles_cache)
 
     if is_market_hours:
