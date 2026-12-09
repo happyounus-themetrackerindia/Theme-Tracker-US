@@ -1,0 +1,364 @@
+Theme,SubTheme,Symbol
+AI & Semiconductors,AI Compute & GPUs,NVDA
+AI & Semiconductors,AI Compute & GPUs,AMD
+AI & Semiconductors,AI Compute & GPUs,AVGO
+AI & Semiconductors,AI Compute & GPUs,MRVL
+AI & Semiconductors,AI Compute & GPUs,ARM
+AI & Semiconductors,AI Compute & GPUs,QCOM
+AI & Semiconductors,AI Compute & GPUs,ALAB
+AI & Semiconductors,AI Compute & GPUs,CRDO
+AI & Semiconductors,Foundries & Chip Equipment,TSM
+AI & Semiconductors,Foundries & Chip Equipment,ASML
+AI & Semiconductors,Foundries & Chip Equipment,AMAT
+AI & Semiconductors,Foundries & Chip Equipment,LRCX
+AI & Semiconductors,Foundries & Chip Equipment,KLAC
+AI & Semiconductors,Foundries & Chip Equipment,ON
+AI & Semiconductors,Foundries & Chip Equipment,TXN
+AI & Semiconductors,Foundries & Chip Equipment,ADI
+AI & Semiconductors,Foundries & Chip Equipment,MPWR
+AI & Semiconductors,Memory & AI Storage,MU
+AI & Semiconductors,Memory & AI Storage,WDC
+AI & Semiconductors,Memory & AI Storage,STX
+AI & Semiconductors,Memory & AI Storage,PSTG
+AI & Semiconductors,Memory & AI Storage,NTAP
+AI & Semiconductors,AI Servers & Networking,SMCI
+AI & Semiconductors,AI Servers & Networking,DELL
+AI & Semiconductors,AI Servers & Networking,HPE
+AI & Semiconductors,AI Servers & Networking,ANET
+AI & Semiconductors,AI Servers & Networking,CLS
+AI & Semiconductors,AI Servers & Networking,FN
+AI & Semiconductors,AI Servers & Networking,CIEN
+AI & Semiconductors,AI Servers & Networking,COHR
+AI & Semiconductors,AI Servers & Networking,LITE
+Hyperscalers & Cloud,Big Tech Hyperscalers,MSFT
+Hyperscalers & Cloud,Big Tech Hyperscalers,GOOGL
+Hyperscalers & Cloud,Big Tech Hyperscalers,AMZN
+Hyperscalers & Cloud,Big Tech Hyperscalers,META
+Hyperscalers & Cloud,Big Tech Hyperscalers,AAPL
+Hyperscalers & Cloud,Big Tech Hyperscalers,ORCL
+Hyperscalers & Cloud,Data Centers & Neocloud,EQIX
+Hyperscalers & Cloud,Data Centers & Neocloud,DLR
+Hyperscalers & Cloud,Data Centers & Neocloud,APLD
+Hyperscalers & Cloud,Data Centers & Neocloud,IREN
+Hyperscalers & Cloud,Data Centers & Neocloud,CORZ
+Hyperscalers & Cloud,Data Centers & Neocloud,NBIS
+Enterprise Software & SaaS,AI Data & Analytics,PLTR
+Enterprise Software & SaaS,AI Data & Analytics,SNOW
+Enterprise Software & SaaS,AI Data & Analytics,MDB
+Enterprise Software & SaaS,AI Data & Analytics,DDOG
+Enterprise Software & SaaS,AI Data & Analytics,ESTC
+Enterprise Software & SaaS,AI Data & Analytics,CFLT
+Enterprise Software & SaaS,AI Data & Analytics,AI
+Enterprise Software & SaaS,Application & Workflow SaaS,CRM
+Enterprise Software & SaaS,Application & Workflow SaaS,NOW
+Enterprise Software & SaaS,Application & Workflow SaaS,ADBE
+Enterprise Software & SaaS,Application & Workflow SaaS,INTU
+Enterprise Software & SaaS,Application & Workflow SaaS,WDAY
+Enterprise Software & SaaS,Application & Workflow SaaS,HUBS
+Enterprise Software & SaaS,Application & Workflow SaaS,TEAM
+Enterprise Software & SaaS,Application & Workflow SaaS,APP
+Enterprise Software & SaaS,Application & Workflow SaaS,IOT
+Enterprise Software & SaaS,Application & Workflow SaaS,GTLB
+Enterprise Software & SaaS,Application & Workflow SaaS,DOCU
+Enterprise Software & SaaS,Application & Workflow SaaS,MNDY
+Cybersecurity,Endpoint & Cloud Security,CRWD
+Cybersecurity,Endpoint & Cloud Security,PANW
+Cybersecurity,Endpoint & Cloud Security,FTNT
+Cybersecurity,Endpoint & Cloud Security,ZS
+Cybersecurity,Endpoint & Cloud Security,NET
+Cybersecurity,Endpoint & Cloud Security,S
+Cybersecurity,Identity & Zero Trust,OKTA
+Cybersecurity,Identity & Zero Trust,CYBR
+Cybersecurity,Identity & Zero Trust,QLYS
+Cybersecurity,Identity & Zero Trust,TENB
+Cybersecurity,Identity & Zero Trust,VRNS
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,VRT
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,ETN
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,GEV
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,PWR
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,EME
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,FIX
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,HUBB
+AI Power & Nuclear Grid,Data Center Cooling & Grid Gear,NVT
+AI Power & Nuclear Grid,Nuclear & Independent Power,CEG
+AI Power & Nuclear Grid,Nuclear & Independent Power,VST
+AI Power & Nuclear Grid,Nuclear & Independent Power,TLN
+AI Power & Nuclear Grid,Nuclear & Independent Power,NRG
+AI Power & Nuclear Grid,Nuclear & Independent Power,OKLO
+AI Power & Nuclear Grid,Nuclear & Independent Power,SMR
+AI Power & Nuclear Grid,Nuclear & Independent Power,CCJ
+AI Power & Nuclear Grid,Nuclear & Independent Power,UEC
+AI Power & Nuclear Grid,Nuclear & Independent Power,NNE
+AI Power & Nuclear Grid,Regulated Utilities,NEE
+AI Power & Nuclear Grid,Regulated Utilities,SO
+AI Power & Nuclear Grid,Regulated Utilities,DUK
+AI Power & Nuclear Grid,Regulated Utilities,AEP
+AI Power & Nuclear Grid,Regulated Utilities,EXC
+Aerospace Defense & SpaceTech,Defense Primes & Missiles,LMT
+Aerospace Defense & SpaceTech,Defense Primes & Missiles,RTX
+Aerospace Defense & SpaceTech,Defense Primes & Missiles,NOC
+Aerospace Defense & SpaceTech,Defense Primes & Missiles,GD
+Aerospace Defense & SpaceTech,Defense Primes & Missiles,LHX
+Aerospace Defense & SpaceTech,Defense Primes & Missiles,HII
+Aerospace Defense & SpaceTech,Commercial Aerospace,GE
+Aerospace Defense & SpaceTech,Commercial Aerospace,BA
+Aerospace Defense & SpaceTech,Commercial Aerospace,TDG
+Aerospace Defense & SpaceTech,Commercial Aerospace,HWM
+Aerospace Defense & SpaceTech,Commercial Aerospace,HEI
+Aerospace Defense & SpaceTech,Commercial Aerospace,AXON
+Aerospace Defense & SpaceTech,SpaceTech & Drones,RKLB
+Aerospace Defense & SpaceTech,SpaceTech & Drones,ASTS
+Aerospace Defense & SpaceTech,SpaceTech & Drones,LUNR
+Aerospace Defense & SpaceTech,SpaceTech & Drones,AVAV
+Aerospace Defense & SpaceTech,SpaceTech & Drones,KTOS
+Aerospace Defense & SpaceTech,SpaceTech & Drones,JOBY
+Aerospace Defense & SpaceTech,SpaceTech & Drones,ACHR
+Quantum & Robotics,Quantum Computing,IONQ
+Quantum & Robotics,Quantum Computing,RGTI
+Quantum & Robotics,Quantum Computing,QBTS
+Quantum & Robotics,Quantum Computing,QUBT
+Quantum & Robotics,Industrial Automation & Robotics,ISRG
+Quantum & Robotics,Industrial Automation & Robotics,SYM
+Quantum & Robotics,Industrial Automation & Robotics,ROK
+Quantum & Robotics,Industrial Automation & Robotics,TER
+Quantum & Robotics,Industrial Automation & Robotics,ZBRA
+Quantum & Robotics,Industrial Automation & Robotics,CGNX
+EV & Autonomous Mobility,EV & Autonomous OEMs,TSLA
+EV & Autonomous Mobility,EV & Autonomous OEMs,RIVN
+EV & Autonomous Mobility,EV & Autonomous OEMs,LCID
+EV & Autonomous Mobility,EV & Autonomous OEMs,LI
+EV & Autonomous Mobility,EV & Autonomous OEMs,NIO
+EV & Autonomous Mobility,EV & Autonomous OEMs,XPEV
+EV & Autonomous Mobility,Legacy Auto & Components,GM
+EV & Autonomous Mobility,Legacy Auto & Components,F
+EV & Autonomous Mobility,Legacy Auto & Components,TM
+EV & Autonomous Mobility,Legacy Auto & Components,APTV
+EV & Autonomous Mobility,Legacy Auto & Components,MBLY
+EV & Autonomous Mobility,Legacy Auto & Components,AUR
+EV & Autonomous Mobility,Legacy Auto & Components,QS
+Clean Energy & Solar,Solar & Inverters,FSLR
+Clean Energy & Solar,Solar & Inverters,ENPH
+Clean Energy & Solar,Solar & Inverters,SEDG
+Clean Energy & Solar,Solar & Inverters,NXT
+Clean Energy & Solar,Solar & Inverters,ARRY
+Clean Energy & Solar,Solar & Inverters,RUN
+Clean Energy & Solar,Hydrogen & Fuel Cells,BE
+Clean Energy & Solar,Hydrogen & Fuel Cells,PLUG
+Clean Energy & Solar,Hydrogen & Fuel Cells,FCEL
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,LLY
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,NVO
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,JNJ
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,ABBV
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,MRK
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,PFE
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,AMGN
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,GILD
+Biotech & Pharma,Big Pharma & GLP-1 Leaders,BMY
+Biotech & Pharma,High-Growth Biotech,VRTX
+Biotech & Pharma,High-Growth Biotech,REGN
+Biotech & Pharma,High-Growth Biotech,BIIB
+Biotech & Pharma,High-Growth Biotech,ALNY
+Biotech & Pharma,High-Growth Biotech,ARGX
+Biotech & Pharma,High-Growth Biotech,VKTX
+Biotech & Pharma,High-Growth Biotech,CRSP
+Biotech & Pharma,High-Growth Biotech,NTLA
+Biotech & Pharma,High-Growth Biotech,MRNA
+MedTech & Healthcare Services,Medical Devices & Diagnostics,TMO
+MedTech & Healthcare Services,Medical Devices & Diagnostics,DHR
+MedTech & Healthcare Services,Medical Devices & Diagnostics,ABT
+MedTech & Healthcare Services,Medical Devices & Diagnostics,SYK
+MedTech & Healthcare Services,Medical Devices & Diagnostics,BSX
+MedTech & Healthcare Services,Medical Devices & Diagnostics,MDT
+MedTech & Healthcare Services,Medical Devices & Diagnostics,EW
+MedTech & Healthcare Services,Medical Devices & Diagnostics,DXCM
+MedTech & Healthcare Services,Medical Devices & Diagnostics,PODD
+MedTech & Healthcare Services,Managed Care & Hospitals,UNH
+MedTech & Healthcare Services,Managed Care & Hospitals,ELV
+MedTech & Healthcare Services,Managed Care & Hospitals,CI
+MedTech & Healthcare Services,Managed Care & Hospitals,HUM
+MedTech & Healthcare Services,Managed Care & Hospitals,HCA
+MedTech & Healthcare Services,Managed Care & Hospitals,THC
+Banking & Capital Markets,Money Center & Investment Banks,JPM
+Banking & Capital Markets,Money Center & Investment Banks,BAC
+Banking & Capital Markets,Money Center & Investment Banks,WFC
+Banking & Capital Markets,Money Center & Investment Banks,C
+Banking & Capital Markets,Money Center & Investment Banks,GS
+Banking & Capital Markets,Money Center & Investment Banks,MS
+Banking & Capital Markets,Regional Banks,USB
+Banking & Capital Markets,Regional Banks,PNC
+Banking & Capital Markets,Regional Banks,TFC
+Banking & Capital Markets,Regional Banks,FITB
+Banking & Capital Markets,Regional Banks,RF
+Banking & Capital Markets,Regional Banks,KEY
+Banking & Capital Markets,Regional Banks,WAL
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,BLK
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,BX
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,KKR
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,APO
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,SCHW
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,IBKR
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,CME
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,ICE
+Banking & Capital Markets,Exchanges Asset Managers & Brokers,NDAQ
+Fintech Payments & Crypto,Payments & Neobanks,V
+Fintech Payments & Crypto,Payments & Neobanks,MA
+Fintech Payments & Crypto,Payments & Neobanks,AXP
+Fintech Payments & Crypto,Payments & Neobanks,PYPL
+Fintech Payments & Crypto,Payments & Neobanks,XYZ
+Fintech Payments & Crypto,Payments & Neobanks,SOFI
+Fintech Payments & Crypto,Payments & Neobanks,AFRM
+Fintech Payments & Crypto,Payments & Neobanks,UPST
+Fintech Payments & Crypto,Payments & Neobanks,NU
+Fintech Payments & Crypto,Payments & Neobanks,TOST
+Fintech Payments & Crypto,Crypto & Digital Assets,COIN
+Fintech Payments & Crypto,Crypto & Digital Assets,MSTR
+Fintech Payments & Crypto,Crypto & Digital Assets,HOOD
+Fintech Payments & Crypto,Crypto & Digital Assets,MARA
+Fintech Payments & Crypto,Crypto & Digital Assets,RIOT
+Fintech Payments & Crypto,Crypto & Digital Assets,CLSK
+Fintech Payments & Crypto,Crypto & Digital Assets,HUT
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,SHOP
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,MELI
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,SE
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,EBAY
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,ETSY
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,CHWY
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,CVNA
+Consumer Internet & E-Commerce,E-Commerce & Marketplaces,W
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,UBER
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,LYFT
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,DASH
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,ABNB
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,DUOL
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,RDDT
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,PINS
+Consumer Internet & E-Commerce,Gig Economy & Consumer Apps,SNAP
+Media Gaming & Streaming,Streaming & Entertainment,NFLX
+Media Gaming & Streaming,Streaming & Entertainment,DIS
+Media Gaming & Streaming,Streaming & Entertainment,SPOT
+Media Gaming & Streaming,Streaming & Entertainment,ROKU
+Media Gaming & Streaming,Streaming & Entertainment,WBD
+Media Gaming & Streaming,Streaming & Entertainment,CMCSA
+Media Gaming & Streaming,Gaming & Interactive,RBLX
+Media Gaming & Streaming,Gaming & Interactive,TTWO
+Media Gaming & Streaming,Gaming & Interactive,EA
+Media Gaming & Streaming,Gaming & Interactive,U
+Media Gaming & Streaming,Gaming & Interactive,DKNG
+Media Gaming & Streaming,Gaming & Interactive,FLUT
+Retail & Consumer Discretionary,Big Box & Discount Retail,WMT
+Retail & Consumer Discretionary,Big Box & Discount Retail,COST
+Retail & Consumer Discretionary,Big Box & Discount Retail,TGT
+Retail & Consumer Discretionary,Big Box & Discount Retail,HD
+Retail & Consumer Discretionary,Big Box & Discount Retail,LOW
+Retail & Consumer Discretionary,Big Box & Discount Retail,TJX
+Retail & Consumer Discretionary,Big Box & Discount Retail,ROST
+Retail & Consumer Discretionary,Big Box & Discount Retail,DG
+Retail & Consumer Discretionary,Big Box & Discount Retail,DLTR
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,NKE
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,LULU
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,DECK
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,ONON
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,ANF
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,GAP
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,ULTA
+Retail & Consumer Discretionary,Apparel Footwear & Beauty,ELF
+Restaurants & Consumer Staples,Fast Casual & QSR,MCD
+Restaurants & Consumer Staples,Fast Casual & QSR,SBUX
+Restaurants & Consumer Staples,Fast Casual & QSR,CMG
+Restaurants & Consumer Staples,Fast Casual & QSR,CAVA
+Restaurants & Consumer Staples,Fast Casual & QSR,WING
+Restaurants & Consumer Staples,Fast Casual & QSR,SHAK
+Restaurants & Consumer Staples,Fast Casual & QSR,DPZ
+Restaurants & Consumer Staples,Fast Casual & QSR,YUM
+Restaurants & Consumer Staples,Food Beverages & Household,PG
+Restaurants & Consumer Staples,Food Beverages & Household,KO
+Restaurants & Consumer Staples,Food Beverages & Household,PEP
+Restaurants & Consumer Staples,Food Beverages & Household,MNST
+Restaurants & Consumer Staples,Food Beverages & Household,CELH
+Restaurants & Consumer Staples,Food Beverages & Household,PM
+Restaurants & Consumer Staples,Food Beverages & Household,MO
+Restaurants & Consumer Staples,Food Beverages & Household,CL
+Industrials & Reshoring,Heavy Machinery & Construction,CAT
+Industrials & Reshoring,Heavy Machinery & Construction,DE
+Industrials & Reshoring,Heavy Machinery & Construction,URI
+Industrials & Reshoring,Heavy Machinery & Construction,VMC
+Industrials & Reshoring,Heavy Machinery & Construction,MLM
+Industrials & Reshoring,Heavy Machinery & Construction,CARR
+Industrials & Reshoring,Heavy Machinery & Construction,TT
+Industrials & Reshoring,Industrial Conglomerates & Waste,HON
+Industrials & Reshoring,Industrial Conglomerates & Waste,MMM
+Industrials & Reshoring,Industrial Conglomerates & Waste,ITW
+Industrials & Reshoring,Industrial Conglomerates & Waste,EMR
+Industrials & Reshoring,Industrial Conglomerates & Waste,PH
+Industrials & Reshoring,Industrial Conglomerates & Waste,WM
+Industrials & Reshoring,Industrial Conglomerates & Waste,RSG
+Metals Mining & Rare Earths,Gold & Silver Miners,NEM
+Metals Mining & Rare Earths,Gold & Silver Miners,GOLD
+Metals Mining & Rare Earths,Gold & Silver Miners,AEM
+Metals Mining & Rare Earths,Gold & Silver Miners,WPM
+Metals Mining & Rare Earths,Gold & Silver Miners,FNV
+Metals Mining & Rare Earths,Gold & Silver Miners,PAAS
+Metals Mining & Rare Earths,Gold & Silver Miners,AG
+Metals Mining & Rare Earths,Copper Steel & Lithium,FCX
+Metals Mining & Rare Earths,Copper Steel & Lithium,SCCO
+Metals Mining & Rare Earths,Copper Steel & Lithium,BHP
+Metals Mining & Rare Earths,Copper Steel & Lithium,RIO
+Metals Mining & Rare Earths,Copper Steel & Lithium,NUE
+Metals Mining & Rare Earths,Copper Steel & Lithium,STLD
+Metals Mining & Rare Earths,Copper Steel & Lithium,CLF
+Metals Mining & Rare Earths,Copper Steel & Lithium,ALB
+Metals Mining & Rare Earths,Copper Steel & Lithium,MP
+Oil Gas & Energy,Integrated Majors & E&P,XOM
+Oil Gas & Energy,Integrated Majors & E&P,CVX
+Oil Gas & Energy,Integrated Majors & E&P,COP
+Oil Gas & Energy,Integrated Majors & E&P,EOG
+Oil Gas & Energy,Integrated Majors & E&P,OXY
+Oil Gas & Energy,Integrated Majors & E&P,DVN
+Oil Gas & Energy,Integrated Majors & E&P,FANG
+Oil Gas & Energy,Oilfield Services & LNG Midstream,SLB
+Oil Gas & Energy,Oilfield Services & LNG Midstream,HAL
+Oil Gas & Energy,Oilfield Services & LNG Midstream,BKR
+Oil Gas & Energy,Oilfield Services & LNG Midstream,LNG
+Oil Gas & Energy,Oilfield Services & LNG Midstream,KMI
+Oil Gas & Energy,Oilfield Services & LNG Midstream,WMB
+Oil Gas & Energy,Oilfield Services & LNG Midstream,ET
+Oil Gas & Energy,Oilfield Services & LNG Midstream,MPLX
+Homebuilders & Real Estate,US Homebuilders,DHI
+Homebuilders & Real Estate,US Homebuilders,LEN
+Homebuilders & Real Estate,US Homebuilders,PHM
+Homebuilders & Real Estate,US Homebuilders,NVR
+Homebuilders & Real Estate,US Homebuilders,TOL
+Homebuilders & Real Estate,US Homebuilders,KBH
+Homebuilders & Real Estate,Commercial & Specialty REITs,PLD
+Homebuilders & Real Estate,Commercial & Specialty REITs,AMT
+Homebuilders & Real Estate,Commercial & Specialty REITs,CCI
+Homebuilders & Real Estate,Commercial & Specialty REITs,O
+Homebuilders & Real Estate,Commercial & Specialty REITs,SPG
+Homebuilders & Real Estate,Commercial & Specialty REITs,WELL
+Airlines Travel & Logistics,Airlines & Cruise Lines,DAL
+Airlines Travel & Logistics,Airlines & Cruise Lines,UAL
+Airlines Travel & Logistics,Airlines & Cruise Lines,AAL
+Airlines Travel & Logistics,Airlines & Cruise Lines,LUV
+Airlines Travel & Logistics,Airlines & Cruise Lines,RCL
+Airlines Travel & Logistics,Airlines & Cruise Lines,CCL
+Airlines Travel & Logistics,Airlines & Cruise Lines,NCLH
+Airlines Travel & Logistics,Hotels & Online Travel,BKNG
+Airlines Travel & Logistics,Hotels & Online Travel,EXPE
+Airlines Travel & Logistics,Hotels & Online Travel,MAR
+Airlines Travel & Logistics,Hotels & Online Travel,HLT
+Airlines Travel & Logistics,Freight Rail & Parcel,UNP
+Airlines Travel & Logistics,Freight Rail & Parcel,CSX
+Airlines Travel & Logistics,Freight Rail & Parcel,NSC
+Airlines Travel & Logistics,Freight Rail & Parcel,UPS
+Airlines Travel & Logistics,Freight Rail & Parcel,FDX
+Airlines Travel & Logistics,Freight Rail & Parcel,ODFL
+Airlines Travel & Logistics,Freight Rail & Parcel,XPO
+Telecom & Insurance,US Telecom Carriers,T
+Telecom & Insurance,US Telecom Carriers,VZ
+Telecom & Insurance,US Telecom Carriers,TMUS
+Telecom & Insurance,Insurance Leaders,BRK-B
+Telecom & Insurance,Insurance Leaders,PGR
+Telecom & Insurance,Insurance Leaders,CB
+Telecom & Insurance,Insurance Leaders,TRV
+Telecom & Insurance,Insurance Leaders,ALL
+Telecom & Insurance,Insurance Leaders,AIG
