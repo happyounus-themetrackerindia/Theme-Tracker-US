@@ -1,12 +1,12 @@
 {
-  "updated_at": "09 Dec 2026, 04:36 PM ET",
+  "updated_at": "09 Dec 2026, 04:52 PM ET",
   "source": "US Market EOD (2026-12-09) \u2022 $20M+ 50D Vol",
   "market_status": "Closed (EOD)",
   "summary": {
     "themes": 44,
     "subthemes": 187,
-    "stocks": 2073,
-    "advancers": 1207,
+    "stocks": 2071,
+    "advancers": 1206,
     "decliners": 849
   },
   "themes": [
@@ -8819,12 +8819,12 @@
     {
       "name": "Streaming, Media & Advertising",
       "subtheme_count": 5,
-      "stock_count": 33,
-      "r1d": 1.45,
-      "r1w": 2.05,
-      "r1m": 2.36,
-      "r3m": 10.12,
-      "r6m": 9.72,
+      "stock_count": 32,
+      "r1d": 1.5,
+      "r1w": 2.12,
+      "r1m": 2.44,
+      "r3m": 10.43,
+      "r6m": 10.02,
       "advancers": 24,
       "decliners": 7,
       "leader": "OMSW",
@@ -9195,12 +9195,12 @@
         },
         {
           "name": "Streaming & Entertainment",
-          "count": 5,
-          "r1d": 0.14,
-          "r1w": 2.11,
-          "r1m": 4.56,
-          "r3m": 7.72,
-          "r6m": 10.95,
+          "count": 4,
+          "r1d": 0.17,
+          "r1w": 2.63,
+          "r1m": 5.71,
+          "r3m": 9.65,
+          "r6m": 13.68,
           "advancers": 3,
           "decliners": 1,
           "leader": "NFLX",
@@ -9237,17 +9237,6 @@
               "r1m": 11.79,
               "r3m": 25.85,
               "r6m": 36.08
-            },
-            {
-              "symbol": "ROKU",
-              "price": 160.52,
-              "volume": 0,
-              "avg_dv_50d_m": 1849.5,
-              "r1d": 0.0,
-              "r1w": 0.0,
-              "r1m": 0.0,
-              "r3m": 0.0,
-              "r6m": 0.0
             },
             {
               "symbol": "CMCSA",
@@ -19676,13 +19665,13 @@
     {
       "name": "Insurance & Reinsurance",
       "subtheme_count": 5,
-      "stock_count": 47,
-      "r1d": -0.2,
-      "r1w": -1.45,
-      "r1m": -1.1,
-      "r3m": 2.66,
-      "r6m": 14.95,
-      "advancers": 15,
+      "stock_count": 46,
+      "r1d": -0.22,
+      "r1w": -1.47,
+      "r1m": -1.15,
+      "r3m": 2.8,
+      "r6m": 15.05,
+      "advancers": 14,
       "decliners": 31,
       "leader": "PRCH",
       "subthemes": [
@@ -19957,97 +19946,6 @@
           ]
         },
         {
-          "name": "Multi-Line Insurance",
-          "count": 7,
-          "r1d": -0.46,
-          "r1w": -1.61,
-          "r1m": -2.17,
-          "r3m": 0.35,
-          "r6m": 8.09,
-          "advancers": 2,
-          "decliners": 5,
-          "leader": "AEG",
-          "stocks": [
-            {
-              "symbol": "AEG",
-              "price": 8.68,
-              "volume": 5413152,
-              "avg_dv_50d_m": 44.9,
-              "r1d": 0.58,
-              "r1w": -0.69,
-              "r1m": 1.05,
-              "r3m": -4.09,
-              "r6m": 10.32
-            },
-            {
-              "symbol": "PRI",
-              "price": 283.17,
-              "volume": 234764,
-              "avg_dv_50d_m": 61.1,
-              "r1d": 0.53,
-              "r1w": -1.73,
-              "r1m": -4.97,
-              "r3m": -1.62,
-              "r6m": 3.27
-            },
-            {
-              "symbol": "CNO",
-              "price": 55.28,
-              "volume": 614246,
-              "avg_dv_50d_m": 46.8,
-              "r1d": -0.5,
-              "r1w": -1.88,
-              "r1m": -3.29,
-              "r3m": 0.45,
-              "r6m": 11.75
-            },
-            {
-              "symbol": "SLF",
-              "price": 70.3,
-              "volume": 257253,
-              "avg_dv_50d_m": 45.5,
-              "r1d": -0.78,
-              "r1w": -1.29,
-              "r1m": -3.78,
-              "r3m": -10.75,
-              "r6m": -4.4
-            },
-            {
-              "symbol": "HIG",
-              "price": 133.37,
-              "volume": 1416043,
-              "avg_dv_50d_m": 233.1,
-              "r1d": -0.96,
-              "r1w": -2.38,
-              "r1m": -0.62,
-              "r3m": -2.03,
-              "r6m": 4.14
-            },
-            {
-              "symbol": "BRK-A",
-              "price": 858317.0,
-              "volume": 90,
-              "avg_dv_50d_m": 164.8,
-              "r1d": -0.98,
-              "r1w": -0.83,
-              "r1m": 0.56,
-              "r3m": 12.75,
-              "r6m": 18.06
-            },
-            {
-              "symbol": "ACGL",
-              "price": 103.64,
-              "volume": 2214136,
-              "avg_dv_50d_m": 217.1,
-              "r1d": -1.1,
-              "r1w": -2.44,
-              "r1m": -4.14,
-              "r3m": 7.73,
-              "r6m": 13.5
-            }
-          ]
-        },
-        {
           "name": "Life & Annuity Insurance",
           "count": 11,
           "r1d": -0.51,
@@ -20179,6 +20077,86 @@
               "r1m": -3.68,
               "r3m": -17.6,
               "r6m": -13.8
+            }
+          ]
+        },
+        {
+          "name": "Multi-Line Insurance",
+          "count": 6,
+          "r1d": -0.63,
+          "r1w": -1.76,
+          "r1m": -2.71,
+          "r3m": 1.09,
+          "r6m": 7.72,
+          "advancers": 1,
+          "decliners": 5,
+          "leader": "PRI",
+          "stocks": [
+            {
+              "symbol": "PRI",
+              "price": 283.17,
+              "volume": 234764,
+              "avg_dv_50d_m": 61.1,
+              "r1d": 0.53,
+              "r1w": -1.73,
+              "r1m": -4.97,
+              "r3m": -1.62,
+              "r6m": 3.27
+            },
+            {
+              "symbol": "CNO",
+              "price": 55.28,
+              "volume": 614246,
+              "avg_dv_50d_m": 46.8,
+              "r1d": -0.5,
+              "r1w": -1.88,
+              "r1m": -3.29,
+              "r3m": 0.45,
+              "r6m": 11.75
+            },
+            {
+              "symbol": "SLF",
+              "price": 70.3,
+              "volume": 257253,
+              "avg_dv_50d_m": 45.5,
+              "r1d": -0.78,
+              "r1w": -1.29,
+              "r1m": -3.78,
+              "r3m": -10.75,
+              "r6m": -4.4
+            },
+            {
+              "symbol": "HIG",
+              "price": 133.37,
+              "volume": 1416043,
+              "avg_dv_50d_m": 233.1,
+              "r1d": -0.96,
+              "r1w": -2.38,
+              "r1m": -0.62,
+              "r3m": -2.03,
+              "r6m": 4.14
+            },
+            {
+              "symbol": "BRK-A",
+              "price": 858317.0,
+              "volume": 90,
+              "avg_dv_50d_m": 164.8,
+              "r1d": -0.98,
+              "r1w": -0.83,
+              "r1m": 0.56,
+              "r3m": 12.75,
+              "r6m": 18.06
+            },
+            {
+              "symbol": "ACGL",
+              "price": 103.64,
+              "volume": 2214136,
+              "avg_dv_50d_m": 217.1,
+              "r1d": -1.1,
+              "r1w": -2.44,
+              "r1m": -4.14,
+              "r3m": 7.73,
+              "r6m": 13.5
             }
           ]
         },
