@@ -1,12 +1,12 @@
 {
-  "updated_at": "21 Dec 2026, 05:05 PM ET",
+  "updated_at": "21 Dec 2026, 05:06 PM ET",
   "source": "US Market EOD (2026-12-21) \u2022 $20M+ 50D Vol",
   "market_status": "Closed (EOD)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
-    "stocks": 356,
-    "advancers": 217,
+    "stocks": 357,
+    "advancers": 218,
     "decliners": 135
   },
   "themes": [
@@ -3342,13 +3342,13 @@
     {
       "name": "Semiconductors & AI Hardware",
       "subtheme_count": 4,
-      "stock_count": 29,
-      "r1d": -0.9,
-      "r1w": 16.39,
-      "r1m": 9.42,
-      "r3m": -20.97,
-      "r6m": -24.61,
-      "advancers": 11,
+      "stock_count": 30,
+      "r1d": -0.8,
+      "r1w": 16.58,
+      "r1m": 9.83,
+      "r3m": -19.86,
+      "r6m": -22.39,
+      "advancers": 12,
       "decliners": 18,
       "leader": "AVGO",
       "subthemes": [
@@ -3412,16 +3412,27 @@
         },
         {
           "name": "AI Servers & Networking",
-          "count": 8,
-          "r1d": -0.56,
-          "r1w": 18.82,
-          "r1m": 15.77,
-          "r3m": -23.3,
-          "r6m": -22.79,
-          "advancers": 4,
+          "count": 9,
+          "r1d": -0.27,
+          "r1w": 19.16,
+          "r1m": 16.42,
+          "r3m": -19.33,
+          "r6m": -15.57,
+          "advancers": 5,
           "decliners": 4,
-          "leader": "SMCI",
+          "leader": "ANET",
           "stocks": [
+            {
+              "symbol": "ANET",
+              "price": 230.67,
+              "volume": 7503654,
+              "avg_dv_50d_m": 1534.6,
+              "r1d": 1.98,
+              "r1w": 21.9,
+              "r1m": 21.67,
+              "r3m": 12.42,
+              "r6m": 42.21
+            },
             {
               "symbol": "SMCI",
               "price": 26.45,
