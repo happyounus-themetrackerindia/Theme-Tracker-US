@@ -1,12 +1,12 @@
 {
-  "updated_at": "25 Dec 2026, 08:45 AM ET",
-  "source": "US Market EOD (2026-12-24) \u2022 $20M+ 50D Vol",
-  "market_status": "Closed (EOD)",
+  "updated_at": "25 Dec 2026, 09:31 AM ET",
+  "source": "10m Intraday \u2022 US Market Live ($20M+ 50D Vol)",
+  "market_status": "Live (NYSE/NASDAQ Open)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
-    "stocks": 356,
-    "advancers": 274,
+    "stocks": 357,
+    "advancers": 275,
     "decliners": 77
   },
   "themes": [
@@ -1359,13 +1359,13 @@
     {
       "name": "Banking & Institutional Finance",
       "subtheme_count": 3,
-      "stock_count": 21,
+      "stock_count": 22,
       "r1d": 0.9,
-      "r1w": 3.26,
-      "r1m": -1.67,
-      "r3m": -4.17,
-      "r6m": -1.36,
-      "advancers": 21,
+      "r1w": 3.25,
+      "r1m": -1.72,
+      "r3m": -4.14,
+      "r6m": -1.31,
+      "advancers": 22,
       "decliners": 0,
       "leader": "WAL",
       "subthemes": [
@@ -1462,13 +1462,13 @@
         },
         {
           "name": "Exchanges Asset Managers & Brokers",
-          "count": 8,
-          "r1d": 0.97,
-          "r1w": 4.28,
-          "r1m": 3.55,
-          "r3m": 6.95,
-          "r6m": 20.93,
-          "advancers": 8,
+          "count": 9,
+          "r1d": 0.96,
+          "r1w": 4.13,
+          "r1m": 2.87,
+          "r3m": 5.77,
+          "r6m": 18.56,
+          "advancers": 9,
           "decliners": 0,
           "leader": "BX",
           "stocks": [
@@ -1504,6 +1504,17 @@
               "r1m": 0.16,
               "r3m": 5.66,
               "r6m": 19.59
+            },
+            {
+              "symbol": "APO",
+              "price": 116.71,
+              "volume": 1005300,
+              "avg_dv_50d_m": 442.1,
+              "r1d": 0.9,
+              "r1w": 2.97,
+              "r1m": -2.61,
+              "r3m": -3.63,
+              "r6m": -0.44
             },
             {
               "symbol": "IBKR",
