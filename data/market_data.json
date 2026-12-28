@@ -1,13 +1,13 @@
 {
-  "updated_at": "28 Dec 2026, 05:06 PM ET",
+  "updated_at": "28 Dec 2026, 05:16 PM ET",
   "source": "US Market EOD (2026-12-28) \u2022 $20M+ 50D Vol",
   "market_status": "Closed (EOD)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
-    "stocks": 357,
+    "stocks": 356,
     "advancers": 159,
-    "decliners": 197
+    "decliners": 196
   },
   "themes": [
     {
@@ -1085,14 +1085,14 @@
     {
       "name": "Real Estate & REITs",
       "subtheme_count": 2,
-      "stock_count": 12,
-      "r1d": 0.13,
-      "r1w": 1.71,
-      "r1m": -6.64,
-      "r3m": 2.07,
-      "r6m": -7.82,
+      "stock_count": 11,
+      "r1d": 0.15,
+      "r1w": 1.68,
+      "r1m": -8.26,
+      "r3m": -1.25,
+      "r6m": -10.35,
       "advancers": 7,
-      "decliners": 5,
+      "decliners": 4,
       "leader": "LEN",
       "subthemes": [
         {
@@ -1177,14 +1177,14 @@
         },
         {
           "name": "Commercial & Specialty REITs",
-          "count": 6,
-          "r1d": 0.0,
-          "r1w": 2.93,
-          "r1m": 5.39,
-          "r3m": 16.34,
-          "r6m": 9.29,
+          "count": 5,
+          "r1d": 0.01,
+          "r1w": 3.12,
+          "r1m": 4.23,
+          "r3m": 11.89,
+          "r6m": 7.16,
           "advancers": 4,
-          "decliners": 2,
+          "decliners": 1,
           "leader": "O",
           "stocks": [
             {
@@ -1230,17 +1230,6 @@
               "r1m": 10.7,
               "r3m": 22.95,
               "r6m": 22.46
-            },
-            {
-              "symbol": "CCI",
-              "price": 91.83,
-              "volume": 1805884,
-              "avg_dv_50d_m": 349.3,
-              "r1d": -0.07,
-              "r1w": 2.0,
-              "r1m": 11.19,
-              "r3m": 38.58,
-              "r6m": 19.97
             },
             {
               "symbol": "WELL",
