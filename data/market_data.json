@@ -1,13 +1,13 @@
 {
-  "updated_at": "31 Dec 2026, 05:00 PM ET",
+  "updated_at": "31 Dec 2026, 05:01 PM ET",
   "source": "US Market EOD (2026-12-31) \u2022 $20M+ 50D Vol",
   "market_status": "Closed (EOD)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
-    "stocks": 356,
+    "stocks": 355,
     "advancers": 63,
-    "decliners": 292
+    "decliners": 291
   },
   "themes": [
     {
@@ -1576,247 +1576,6 @@
       ]
     },
     {
-      "name": "Biotech & Drug Discovery",
-      "subtheme_count": 2,
-      "stock_count": 18,
-      "r1d": -0.65,
-      "r1w": -0.56,
-      "r1m": -1.48,
-      "r3m": 5.01,
-      "r6m": 14.02,
-      "advancers": 1,
-      "decliners": 17,
-      "leader": "MRK",
-      "subthemes": [
-        {
-          "name": "Big Pharma & GLP-1 Leaders",
-          "count": 9,
-          "r1d": -0.52,
-          "r1w": -0.03,
-          "r1m": -3.46,
-          "r3m": 4.92,
-          "r6m": 7.75,
-          "advancers": 1,
-          "decliners": 8,
-          "leader": "MRK",
-          "stocks": [
-            {
-              "symbol": "MRK",
-              "price": 137.39,
-              "volume": 6770107,
-              "avg_dv_50d_m": 1463.2,
-              "r1d": 0.14,
-              "r1w": -0.36,
-              "r1m": -2.01,
-              "r3m": -3.86,
-              "r6m": 7.35
-            },
-            {
-              "symbol": "NVO",
-              "price": 39.7,
-              "volume": 6574269,
-              "avg_dv_50d_m": 447.6,
-              "r1d": -0.33,
-              "r1w": 1.07,
-              "r1m": -2.65,
-              "r3m": 6.15,
-              "r6m": -20.27
-            },
-            {
-              "symbol": "JNJ",
-              "price": 257.09,
-              "volume": 4575002,
-              "avg_dv_50d_m": 2010.6,
-              "r1d": -0.33,
-              "r1w": 0.36,
-              "r1m": -3.28,
-              "r3m": -0.11,
-              "r6m": -1.29
-            },
-            {
-              "symbol": "ABBV",
-              "price": 290.78,
-              "volume": 3660957,
-              "avg_dv_50d_m": 1553.8,
-              "r1d": -0.41,
-              "r1w": 0.01,
-              "r1m": 2.09,
-              "r3m": 12.56,
-              "r6m": 12.86
-            },
-            {
-              "symbol": "GILD",
-              "price": 163.84,
-              "volume": 3672178,
-              "avg_dv_50d_m": 1147.2,
-              "r1d": -0.46,
-              "r1w": 1.15,
-              "r1m": -5.55,
-              "r3m": 11.65,
-              "r6m": 26.16
-            },
-            {
-              "symbol": "PFE",
-              "price": 26.41,
-              "volume": 22327901,
-              "avg_dv_50d_m": 1004.0,
-              "r1d": -0.53,
-              "r1w": -0.15,
-              "r1m": -6.58,
-              "r3m": -4.71,
-              "r6m": 12.11
-            },
-            {
-              "symbol": "AMGN",
-              "price": 470.33,
-              "volume": 1688930,
-              "avg_dv_50d_m": 1254.6,
-              "r1d": -0.54,
-              "r1w": -0.75,
-              "r1m": 0.79,
-              "r3m": 16.15,
-              "r6m": 27.17
-            },
-            {
-              "symbol": "LLY",
-              "price": 1326.73,
-              "volume": 1824855,
-              "avg_dv_50d_m": 3958.2,
-              "r1d": -0.93,
-              "r1w": -0.19,
-              "r1m": -3.65,
-              "r3m": 15.52,
-              "r6m": 9.58
-            },
-            {
-              "symbol": "BMY",
-              "price": 55.3,
-              "volume": 6698305,
-              "avg_dv_50d_m": 737.0,
-              "r1d": -1.32,
-              "r1w": -1.43,
-              "r1m": -10.33,
-              "r3m": -9.09,
-              "r6m": -3.88
-            }
-          ]
-        },
-        {
-          "name": "High-Growth Biotech",
-          "count": 9,
-          "r1d": -0.79,
-          "r1w": -1.09,
-          "r1m": 0.5,
-          "r3m": 5.11,
-          "r6m": 20.28,
-          "advancers": 0,
-          "decliners": 9,
-          "leader": "CRSP",
-          "stocks": [
-            {
-              "symbol": "CRSP",
-              "price": 39.15,
-              "volume": 1343281,
-              "avg_dv_50d_m": 80.0,
-              "r1d": -0.13,
-              "r1w": -2.05,
-              "r1m": -14.14,
-              "r3m": -29.38,
-              "r6m": -34.84
-            },
-            {
-              "symbol": "VKTX",
-              "price": 27.37,
-              "volume": 3460918,
-              "avg_dv_50d_m": 146.0,
-              "r1d": -0.18,
-              "r1w": -2.7,
-              "r1m": -16.63,
-              "r3m": -10.29,
-              "r6m": -26.9
-            },
-            {
-              "symbol": "VRTX",
-              "price": 512.51,
-              "volume": 728949,
-              "avg_dv_50d_m": 753.1,
-              "r1d": -0.26,
-              "r1w": -1.88,
-              "r1m": -1.39,
-              "r3m": 1.14,
-              "r6m": -2.94
-            },
-            {
-              "symbol": "ARGX",
-              "price": 1149.43,
-              "volume": 101106,
-              "avg_dv_50d_m": 364.6,
-              "r1d": -0.46,
-              "r1w": -0.48,
-              "r1m": 16.48,
-              "r3m": 22.8,
-              "r6m": 22.32
-            },
-            {
-              "symbol": "BIIB",
-              "price": 302.69,
-              "volume": 559196,
-              "avg_dv_50d_m": 360.6,
-              "r1d": -0.56,
-              "r1w": 0.69,
-              "r1m": 18.43,
-              "r3m": 35.85,
-              "r6m": 40.06
-            },
-            {
-              "symbol": "REGN",
-              "price": 1026.73,
-              "volume": 642169,
-              "avg_dv_50d_m": 851.6,
-              "r1d": -1.11,
-              "r1w": -1.59,
-              "r1m": 5.0,
-              "r3m": 39.87,
-              "r6m": 57.27
-            },
-            {
-              "symbol": "NTLA",
-              "price": 9.36,
-              "volume": 2999339,
-              "avg_dv_50d_m": 47.4,
-              "r1d": -1.16,
-              "r1w": -1.68,
-              "r1m": -13.81,
-              "r3m": -22.77,
-              "r6m": -46.7
-            },
-            {
-              "symbol": "ALNY",
-              "price": 170.58,
-              "volume": 1214817,
-              "avg_dv_50d_m": 502.5,
-              "r1d": -1.35,
-              "r1w": -1.25,
-              "r1m": 3.68,
-              "r3m": -26.21,
-              "r6m": -45.46
-            },
-            {
-              "symbol": "MRNA",
-              "price": 255.01,
-              "volume": 5099282,
-              "avg_dv_50d_m": 2620.8,
-              "r1d": -1.87,
-              "r1w": 1.15,
-              "r1m": 6.91,
-              "r3m": 34.97,
-              "r6m": 219.72
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Retail & Consumer Brands",
       "subtheme_count": 2,
       "stock_count": 17,
@@ -2041,6 +1800,236 @@
               "r1m": -9.38,
               "r3m": 13.99,
               "r6m": -9.38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Biotech & Drug Discovery",
+      "subtheme_count": 2,
+      "stock_count": 17,
+      "r1d": -0.69,
+      "r1w": -0.47,
+      "r1m": -0.74,
+      "r3m": 7.04,
+      "r6m": 16.89,
+      "advancers": 1,
+      "decliners": 16,
+      "leader": "MRK",
+      "subthemes": [
+        {
+          "name": "Big Pharma & GLP-1 Leaders",
+          "count": 9,
+          "r1d": -0.52,
+          "r1w": -0.03,
+          "r1m": -3.46,
+          "r3m": 4.92,
+          "r6m": 7.75,
+          "advancers": 1,
+          "decliners": 8,
+          "leader": "MRK",
+          "stocks": [
+            {
+              "symbol": "MRK",
+              "price": 137.39,
+              "volume": 6770107,
+              "avg_dv_50d_m": 1463.2,
+              "r1d": 0.14,
+              "r1w": -0.36,
+              "r1m": -2.01,
+              "r3m": -3.86,
+              "r6m": 7.35
+            },
+            {
+              "symbol": "NVO",
+              "price": 39.7,
+              "volume": 6574269,
+              "avg_dv_50d_m": 447.6,
+              "r1d": -0.33,
+              "r1w": 1.07,
+              "r1m": -2.65,
+              "r3m": 6.15,
+              "r6m": -20.27
+            },
+            {
+              "symbol": "JNJ",
+              "price": 257.09,
+              "volume": 4575002,
+              "avg_dv_50d_m": 2010.6,
+              "r1d": -0.33,
+              "r1w": 0.36,
+              "r1m": -3.28,
+              "r3m": -0.11,
+              "r6m": -1.29
+            },
+            {
+              "symbol": "ABBV",
+              "price": 290.78,
+              "volume": 3660957,
+              "avg_dv_50d_m": 1553.8,
+              "r1d": -0.41,
+              "r1w": 0.01,
+              "r1m": 2.09,
+              "r3m": 12.56,
+              "r6m": 12.86
+            },
+            {
+              "symbol": "GILD",
+              "price": 163.84,
+              "volume": 3672178,
+              "avg_dv_50d_m": 1147.2,
+              "r1d": -0.46,
+              "r1w": 1.15,
+              "r1m": -5.55,
+              "r3m": 11.65,
+              "r6m": 26.16
+            },
+            {
+              "symbol": "PFE",
+              "price": 26.41,
+              "volume": 22327901,
+              "avg_dv_50d_m": 1004.0,
+              "r1d": -0.53,
+              "r1w": -0.15,
+              "r1m": -6.58,
+              "r3m": -4.71,
+              "r6m": 12.11
+            },
+            {
+              "symbol": "AMGN",
+              "price": 470.33,
+              "volume": 1688930,
+              "avg_dv_50d_m": 1254.6,
+              "r1d": -0.54,
+              "r1w": -0.75,
+              "r1m": 0.79,
+              "r3m": 16.15,
+              "r6m": 27.17
+            },
+            {
+              "symbol": "LLY",
+              "price": 1326.73,
+              "volume": 1824855,
+              "avg_dv_50d_m": 3958.2,
+              "r1d": -0.93,
+              "r1w": -0.19,
+              "r1m": -3.65,
+              "r3m": 15.52,
+              "r6m": 9.58
+            },
+            {
+              "symbol": "BMY",
+              "price": 55.3,
+              "volume": 6698305,
+              "avg_dv_50d_m": 737.0,
+              "r1d": -1.32,
+              "r1w": -1.43,
+              "r1m": -10.33,
+              "r3m": -9.09,
+              "r6m": -3.88
+            }
+          ]
+        },
+        {
+          "name": "High-Growth Biotech",
+          "count": 8,
+          "r1d": -0.87,
+          "r1w": -0.97,
+          "r1m": 2.33,
+          "r3m": 9.42,
+          "r6m": 27.17,
+          "advancers": 0,
+          "decliners": 8,
+          "leader": "VKTX",
+          "stocks": [
+            {
+              "symbol": "VKTX",
+              "price": 27.37,
+              "volume": 3460918,
+              "avg_dv_50d_m": 146.0,
+              "r1d": -0.18,
+              "r1w": -2.7,
+              "r1m": -16.63,
+              "r3m": -10.29,
+              "r6m": -26.9
+            },
+            {
+              "symbol": "VRTX",
+              "price": 512.51,
+              "volume": 728949,
+              "avg_dv_50d_m": 753.1,
+              "r1d": -0.26,
+              "r1w": -1.88,
+              "r1m": -1.39,
+              "r3m": 1.14,
+              "r6m": -2.94
+            },
+            {
+              "symbol": "ARGX",
+              "price": 1149.43,
+              "volume": 101106,
+              "avg_dv_50d_m": 364.6,
+              "r1d": -0.46,
+              "r1w": -0.48,
+              "r1m": 16.48,
+              "r3m": 22.8,
+              "r6m": 22.32
+            },
+            {
+              "symbol": "BIIB",
+              "price": 302.69,
+              "volume": 559196,
+              "avg_dv_50d_m": 360.6,
+              "r1d": -0.56,
+              "r1w": 0.69,
+              "r1m": 18.43,
+              "r3m": 35.85,
+              "r6m": 40.06
+            },
+            {
+              "symbol": "REGN",
+              "price": 1026.73,
+              "volume": 642169,
+              "avg_dv_50d_m": 851.6,
+              "r1d": -1.11,
+              "r1w": -1.59,
+              "r1m": 5.0,
+              "r3m": 39.87,
+              "r6m": 57.27
+            },
+            {
+              "symbol": "NTLA",
+              "price": 9.36,
+              "volume": 2999339,
+              "avg_dv_50d_m": 47.4,
+              "r1d": -1.16,
+              "r1w": -1.68,
+              "r1m": -13.81,
+              "r3m": -22.77,
+              "r6m": -46.7
+            },
+            {
+              "symbol": "ALNY",
+              "price": 170.58,
+              "volume": 1214817,
+              "avg_dv_50d_m": 502.5,
+              "r1d": -1.35,
+              "r1w": -1.25,
+              "r1m": 3.68,
+              "r3m": -26.21,
+              "r6m": -45.46
+            },
+            {
+              "symbol": "MRNA",
+              "price": 255.01,
+              "volume": 5099282,
+              "avg_dv_50d_m": 2620.8,
+              "r1d": -1.87,
+              "r1w": 1.15,
+              "r1m": 6.91,
+              "r3m": 34.97,
+              "r6m": 219.72
             }
           ]
         }
