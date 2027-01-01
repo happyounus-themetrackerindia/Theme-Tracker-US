@@ -1,5 +1,5 @@
 {
-  "updated_at": "01 Jan 2027, 11:17 AM ET",
+  "updated_at": "01 Jan 2027, 12:00 PM ET",
   "source": "10m Intraday \u2022 US Market Live ($20M+ 50D Vol)",
   "market_status": "Live (NYSE/NASDAQ Open)",
   "summary": {
@@ -3677,181 +3677,6 @@
       ]
     },
     {
-      "name": "Cloud & Data Center Infra",
-      "subtheme_count": 2,
-      "stock_count": 12,
-      "r1d": -1.47,
-      "r1w": -3.69,
-      "r1m": -6.69,
-      "r3m": -21.79,
-      "r6m": -18.72,
-      "advancers": 0,
-      "decliners": 12,
-      "leader": "GOOGL",
-      "subthemes": [
-        {
-          "name": "Big Tech Hyperscalers",
-          "count": 6,
-          "r1d": -0.86,
-          "r1w": -2.6,
-          "r1m": -0.14,
-          "r3m": -6.47,
-          "r6m": 2.85,
-          "advancers": 0,
-          "decliners": 6,
-          "leader": "GOOGL",
-          "stocks": [
-            {
-              "symbol": "GOOGL",
-              "price": 281.25,
-              "volume": 20826300,
-              "avg_dv_50d_m": 10699.5,
-              "r1d": -0.28,
-              "r1w": -2.82,
-              "r1m": -6.17,
-              "r3m": -16.78,
-              "r6m": -21.74
-            },
-            {
-              "symbol": "META",
-              "price": 703.13,
-              "volume": 14051700,
-              "avg_dv_50d_m": 11447.1,
-              "r1d": -0.29,
-              "r1w": -3.71,
-              "r1m": 8.6,
-              "r3m": -3.07,
-              "r6m": 20.81
-            },
-            {
-              "symbol": "AMZN",
-              "price": 270.02,
-              "volume": 24761700,
-              "avg_dv_50d_m": 11362.7,
-              "r1d": -0.67,
-              "r1w": -1.18,
-              "r1m": 2.87,
-              "r3m": 8.78,
-              "r6m": 11.27
-            },
-            {
-              "symbol": "AAPL",
-              "price": 337.33,
-              "volume": 26279100,
-              "avg_dv_50d_m": 15390.7,
-              "r1d": -0.78,
-              "r1w": -1.49,
-              "r1m": -3.95,
-              "r3m": 2.2,
-              "r6m": 9.48
-            },
-            {
-              "symbol": "MSFT",
-              "price": 457.31,
-              "volume": 14573500,
-              "avg_dv_50d_m": 12985.2,
-              "r1d": -1.05,
-              "r1w": -0.63,
-              "r1m": -3.82,
-              "r3m": -10.65,
-              "r6m": 17.56
-            },
-            {
-              "symbol": "ORCL",
-              "price": 111.04,
-              "volume": 19478300,
-              "avg_dv_50d_m": 4288.0,
-              "r1d": -2.1,
-              "r1w": -5.75,
-              "r1m": 1.66,
-              "r3m": -19.28,
-              "r6m": -20.27
-            }
-          ]
-        },
-        {
-          "name": "Data Centers & Neocloud",
-          "count": 6,
-          "r1d": -2.08,
-          "r1w": -4.78,
-          "r1m": -13.25,
-          "r3m": -37.12,
-          "r6m": -40.29,
-          "advancers": 0,
-          "decliners": 6,
-          "leader": "DLR",
-          "stocks": [
-            {
-              "symbol": "DLR",
-              "price": 167.53,
-              "volume": 1377700,
-              "avg_dv_50d_m": 441.2,
-              "r1d": -1.41,
-              "r1w": -3.59,
-              "r1m": -0.66,
-              "r3m": -4.35,
-              "r6m": -1.92
-            },
-            {
-              "symbol": "EQIX",
-              "price": 1049.22,
-              "volume": 410900,
-              "avg_dv_50d_m": 667.7,
-              "r1d": -1.47,
-              "r1w": -1.2,
-              "r1m": 3.89,
-              "r3m": 4.16,
-              "r6m": 5.74
-            },
-            {
-              "symbol": "CORZ",
-              "price": 10.64,
-              "volume": 9521900,
-              "avg_dv_50d_m": 193.3,
-              "r1d": -1.8,
-              "r1w": -6.42,
-              "r1m": -15.76,
-              "r3m": -34.92,
-              "r6m": -50.35
-            },
-            {
-              "symbol": "APLD",
-              "price": 10.71,
-              "volume": 19967000,
-              "avg_dv_50d_m": 392.2,
-              "r1d": -2.1,
-              "r1w": -7.51,
-              "r1m": -29.95,
-              "r3m": -55.67,
-              "r6m": -67.6
-            },
-            {
-              "symbol": "NBIS",
-              "price": 85.94,
-              "volume": 13047400,
-              "avg_dv_50d_m": 2945.9,
-              "r1d": -2.56,
-              "r1w": -9.83,
-              "r1m": -17.08,
-              "r3m": -63.0,
-              "r6m": -60.14
-            },
-            {
-              "symbol": "IREN",
-              "price": 12.63,
-              "volume": 57452900,
-              "avg_dv_50d_m": 1261.6,
-              "r1d": -3.14,
-              "r1w": -0.16,
-              "r1m": -19.96,
-              "r3m": -68.93,
-              "r6m": -67.47
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Semiconductors & AI Hardware",
       "subtheme_count": 4,
       "stock_count": 30,
@@ -4253,6 +4078,170 @@
       ]
     },
     {
+      "name": "Cloud & Data Center Infra",
+      "subtheme_count": 2,
+      "stock_count": 11,
+      "r1d": -1.54,
+      "r1w": -3.92,
+      "r1m": -7.56,
+      "r3m": -24.57,
+      "r6m": -21.45,
+      "advancers": 0,
+      "decliners": 11,
+      "leader": "GOOGL",
+      "subthemes": [
+        {
+          "name": "Big Tech Hyperscalers",
+          "count": 5,
+          "r1d": -0.9,
+          "r1w": -2.88,
+          "r1m": -0.74,
+          "r3m": -9.52,
+          "r6m": 1.17,
+          "advancers": 0,
+          "decliners": 5,
+          "leader": "GOOGL",
+          "stocks": [
+            {
+              "symbol": "GOOGL",
+              "price": 281.25,
+              "volume": 20826300,
+              "avg_dv_50d_m": 10699.5,
+              "r1d": -0.28,
+              "r1w": -2.82,
+              "r1m": -6.17,
+              "r3m": -16.78,
+              "r6m": -21.74
+            },
+            {
+              "symbol": "META",
+              "price": 703.13,
+              "volume": 14051700,
+              "avg_dv_50d_m": 11447.1,
+              "r1d": -0.29,
+              "r1w": -3.71,
+              "r1m": 8.6,
+              "r3m": -3.07,
+              "r6m": 20.81
+            },
+            {
+              "symbol": "AAPL",
+              "price": 337.33,
+              "volume": 26279100,
+              "avg_dv_50d_m": 15390.7,
+              "r1d": -0.78,
+              "r1w": -1.49,
+              "r1m": -3.95,
+              "r3m": 2.2,
+              "r6m": 9.48
+            },
+            {
+              "symbol": "MSFT",
+              "price": 457.31,
+              "volume": 14573500,
+              "avg_dv_50d_m": 12985.2,
+              "r1d": -1.05,
+              "r1w": -0.63,
+              "r1m": -3.82,
+              "r3m": -10.65,
+              "r6m": 17.56
+            },
+            {
+              "symbol": "ORCL",
+              "price": 111.04,
+              "volume": 19478300,
+              "avg_dv_50d_m": 4288.0,
+              "r1d": -2.1,
+              "r1w": -5.75,
+              "r1m": 1.66,
+              "r3m": -19.28,
+              "r6m": -20.27
+            }
+          ]
+        },
+        {
+          "name": "Data Centers & Neocloud",
+          "count": 6,
+          "r1d": -2.08,
+          "r1w": -4.78,
+          "r1m": -13.25,
+          "r3m": -37.12,
+          "r6m": -40.29,
+          "advancers": 0,
+          "decliners": 6,
+          "leader": "DLR",
+          "stocks": [
+            {
+              "symbol": "DLR",
+              "price": 167.53,
+              "volume": 1377700,
+              "avg_dv_50d_m": 441.2,
+              "r1d": -1.41,
+              "r1w": -3.59,
+              "r1m": -0.66,
+              "r3m": -4.35,
+              "r6m": -1.92
+            },
+            {
+              "symbol": "EQIX",
+              "price": 1049.22,
+              "volume": 410900,
+              "avg_dv_50d_m": 667.7,
+              "r1d": -1.47,
+              "r1w": -1.2,
+              "r1m": 3.89,
+              "r3m": 4.16,
+              "r6m": 5.74
+            },
+            {
+              "symbol": "CORZ",
+              "price": 10.64,
+              "volume": 9521900,
+              "avg_dv_50d_m": 193.3,
+              "r1d": -1.8,
+              "r1w": -6.42,
+              "r1m": -15.76,
+              "r3m": -34.92,
+              "r6m": -50.35
+            },
+            {
+              "symbol": "APLD",
+              "price": 10.71,
+              "volume": 19967000,
+              "avg_dv_50d_m": 392.2,
+              "r1d": -2.1,
+              "r1w": -7.51,
+              "r1m": -29.95,
+              "r3m": -55.67,
+              "r6m": -67.6
+            },
+            {
+              "symbol": "NBIS",
+              "price": 85.94,
+              "volume": 13047400,
+              "avg_dv_50d_m": 2945.9,
+              "r1d": -2.56,
+              "r1w": -9.83,
+              "r1m": -17.08,
+              "r3m": -63.0,
+              "r6m": -60.14
+            },
+            {
+              "symbol": "IREN",
+              "price": 12.63,
+              "volume": 57452900,
+              "avg_dv_50d_m": 1261.6,
+              "r1d": -3.14,
+              "r1w": -0.16,
+              "r1m": -19.96,
+              "r3m": -68.93,
+              "r6m": -67.47
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Industrial Automation & Machinery",
       "subtheme_count": 2,
       "stock_count": 14,
@@ -4594,14 +4583,14 @@
     {
       "name": "Airlines, Travel & Hospitality",
       "subtheme_count": 3,
-      "stock_count": 17,
-      "r1d": -2.3,
-      "r1w": -2.1,
-      "r1m": -4.8,
-      "r3m": 5.3,
-      "r6m": -6.93,
+      "stock_count": 18,
+      "r1d": -2.29,
+      "r1w": -2.17,
+      "r1m": -5.06,
+      "r3m": 4.22,
+      "r6m": -7.43,
       "advancers": 0,
-      "decliners": 17,
+      "decliners": 18,
       "leader": "UPS",
       "subthemes": [
         {
@@ -4697,14 +4686,14 @@
         },
         {
           "name": "Hotels & Online Travel",
-          "count": 3,
-          "r1d": -1.69,
-          "r1w": -1.39,
-          "r1m": -5.29,
-          "r3m": 4.97,
-          "r6m": -3.18,
+          "count": 4,
+          "r1d": -1.81,
+          "r1w": -1.9,
+          "r1m": -6.34,
+          "r3m": 0.19,
+          "r6m": -6.38,
           "advancers": 0,
-          "decliners": 3,
+          "decliners": 4,
           "leader": "BKNG",
           "stocks": [
             {
@@ -4739,6 +4728,17 @@
               "r1m": -6.51,
               "r3m": 12.88,
               "r6m": 7.6
+            },
+            {
+              "symbol": "EXPE",
+              "price": 225.03,
+              "volume": 852100,
+              "avg_dv_50d_m": 413.7,
+              "r1d": -2.14,
+              "r1w": -3.45,
+              "r1m": -9.5,
+              "r3m": -14.16,
+              "r6m": -15.96
             }
           ]
         },
