@@ -1,25 +1,25 @@
 {
-  "updated_at": "01 Jan 2027, 03:56 PM ET",
-  "source": "10m Intraday \u2022 US Market Live ($20M+ 50D Vol)",
-  "market_status": "Live (NYSE/NASDAQ Open)",
+  "updated_at": "01 Jan 2027, 04:05 PM ET",
+  "source": "US Market EOD (2026-12-31) \u2022 $20M+ 50D Vol",
+  "market_status": "Closed (EOD)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
     "stocks": 355,
-    "advancers": 63,
-    "decliners": 291
+    "advancers": 62,
+    "decliners": 292
   },
   "themes": [
     {
       "name": "Metals, Mining & Critical Minerals",
       "subtheme_count": 2,
-      "stock_count": 16,
-      "r1d": 1.66,
-      "r1w": -0.77,
-      "r1m": -0.58,
-      "r3m": -10.17,
-      "r6m": -4.99,
-      "advancers": 13,
+      "stock_count": 15,
+      "r1d": 1.69,
+      "r1w": -0.64,
+      "r1m": -0.47,
+      "r3m": -10.32,
+      "r6m": -5.88,
+      "advancers": 12,
       "decliners": 3,
       "leader": "FCX",
       "subthemes": [
@@ -138,13 +138,13 @@
         },
         {
           "name": "Gold & Silver Miners",
-          "count": 7,
+          "count": 6,
           "r1d": 1.21,
-          "r1w": -3.31,
-          "r1m": -3.98,
-          "r3m": -12.89,
-          "r6m": -5.15,
-          "advancers": 7,
+          "r1w": -3.43,
+          "r1m": -4.27,
+          "r3m": -13.71,
+          "r6m": -7.39,
+          "advancers": 6,
           "decliners": 0,
           "leader": "PAAS",
           "stocks": [
@@ -180,17 +180,6 @@
               "r1m": 3.73,
               "r3m": 0.93,
               "r6m": 16.51
-            },
-            {
-              "symbol": "AEM",
-              "price": 165.78,
-              "volume": 1152100,
-              "avg_dv_50d_m": 362.7,
-              "r1d": 1.18,
-              "r1w": -2.63,
-              "r1m": -2.26,
-              "r3m": -7.96,
-              "r6m": 8.27
             },
             {
               "symbol": "NEM",
@@ -3271,26 +3260,26 @@
     {
       "name": "Cybersecurity",
       "subtheme_count": 2,
-      "stock_count": 8,
-      "r1d": -1.31,
+      "stock_count": 9,
+      "r1d": -1.23,
       "r1w": 7.19,
-      "r1m": 25.7,
-      "r3m": 35.12,
-      "r6m": 73.8,
+      "r1m": 28.05,
+      "r3m": 33.39,
+      "r6m": 69.69,
       "advancers": 0,
-      "decliners": 8,
+      "decliners": 9,
       "leader": "S",
       "subthemes": [
         {
           "name": "Cloud SASE & Network Security",
-          "count": 5,
-          "r1d": -1.11,
-          "r1w": 6.3,
-          "r1m": 27.3,
-          "r3m": 31.75,
-          "r6m": 76.95,
+          "count": 6,
+          "r1d": -1.01,
+          "r1w": 6.44,
+          "r1m": 30.56,
+          "r3m": 29.72,
+          "r6m": 70.25,
           "advancers": 0,
-          "decliners": 5,
+          "decliners": 6,
           "leader": "S",
           "stocks": [
             {
@@ -3303,6 +3292,17 @@
               "r1m": 51.29,
               "r3m": 59.26,
               "r6m": 124.39
+            },
+            {
+              "symbol": "FTNT",
+              "price": 213.67,
+              "volume": 4577400,
+              "avg_dv_50d_m": 965.3,
+              "r1d": -0.54,
+              "r1w": 7.15,
+              "r1m": 46.85,
+              "r3m": 19.56,
+              "r6m": 36.75
             },
             {
               "symbol": "CRWD",
