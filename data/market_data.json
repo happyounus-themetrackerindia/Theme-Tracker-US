@@ -1,13 +1,13 @@
 {
-  "updated_at": "01 Jan 2027, 03:16 PM ET",
+  "updated_at": "01 Jan 2027, 03:56 PM ET",
   "source": "10m Intraday \u2022 US Market Live ($20M+ 50D Vol)",
   "market_status": "Live (NYSE/NASDAQ Open)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
-    "stocks": 356,
+    "stocks": 355,
     "advancers": 63,
-    "decliners": 292
+    "decliners": 291
   },
   "themes": [
     {
@@ -3271,26 +3271,26 @@
     {
       "name": "Cybersecurity",
       "subtheme_count": 2,
-      "stock_count": 9,
-      "r1d": -1.23,
+      "stock_count": 8,
+      "r1d": -1.31,
       "r1w": 7.19,
-      "r1m": 28.05,
-      "r3m": 33.39,
-      "r6m": 69.69,
+      "r1m": 25.7,
+      "r3m": 35.12,
+      "r6m": 73.8,
       "advancers": 0,
-      "decliners": 9,
+      "decliners": 8,
       "leader": "S",
       "subthemes": [
         {
           "name": "Cloud SASE & Network Security",
-          "count": 6,
-          "r1d": -1.01,
-          "r1w": 6.44,
-          "r1m": 30.56,
-          "r3m": 29.72,
-          "r6m": 70.25,
+          "count": 5,
+          "r1d": -1.11,
+          "r1w": 6.3,
+          "r1m": 27.3,
+          "r3m": 31.75,
+          "r6m": 76.95,
           "advancers": 0,
-          "decliners": 6,
+          "decliners": 5,
           "leader": "S",
           "stocks": [
             {
@@ -3303,17 +3303,6 @@
               "r1m": 51.29,
               "r3m": 59.26,
               "r6m": 124.39
-            },
-            {
-              "symbol": "FTNT",
-              "price": 213.67,
-              "volume": 4577400,
-              "avg_dv_50d_m": 965.3,
-              "r1d": -0.54,
-              "r1w": 7.15,
-              "r1m": 46.85,
-              "r3m": 19.56,
-              "r6m": 36.75
             },
             {
               "symbol": "CRWD",
