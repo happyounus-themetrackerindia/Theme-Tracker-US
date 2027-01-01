@@ -1,13 +1,13 @@
 {
-  "updated_at": "01 Jan 2027, 10:28 AM ET",
+  "updated_at": "01 Jan 2027, 11:17 AM ET",
   "source": "10m Intraday \u2022 US Market Live ($20M+ 50D Vol)",
   "market_status": "Live (NYSE/NASDAQ Open)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
-    "stocks": 356,
+    "stocks": 355,
     "advancers": 63,
-    "decliners": 292
+    "decliners": 291
   },
   "themes": [
     {
@@ -4594,14 +4594,14 @@
     {
       "name": "Airlines, Travel & Hospitality",
       "subtheme_count": 3,
-      "stock_count": 18,
-      "r1d": -2.29,
-      "r1w": -2.17,
-      "r1m": -5.06,
-      "r3m": 4.22,
-      "r6m": -7.43,
+      "stock_count": 17,
+      "r1d": -2.3,
+      "r1w": -2.1,
+      "r1m": -4.8,
+      "r3m": 5.3,
+      "r6m": -6.93,
       "advancers": 0,
-      "decliners": 18,
+      "decliners": 17,
       "leader": "UPS",
       "subthemes": [
         {
@@ -4697,14 +4697,14 @@
         },
         {
           "name": "Hotels & Online Travel",
-          "count": 4,
-          "r1d": -1.81,
-          "r1w": -1.9,
-          "r1m": -6.34,
-          "r3m": 0.19,
-          "r6m": -6.38,
+          "count": 3,
+          "r1d": -1.69,
+          "r1w": -1.39,
+          "r1m": -5.29,
+          "r3m": 4.97,
+          "r6m": -3.18,
           "advancers": 0,
-          "decliners": 4,
+          "decliners": 3,
           "leader": "BKNG",
           "stocks": [
             {
@@ -4739,17 +4739,6 @@
               "r1m": -6.51,
               "r3m": 12.88,
               "r6m": 7.6
-            },
-            {
-              "symbol": "EXPE",
-              "price": 225.03,
-              "volume": 852100,
-              "avg_dv_50d_m": 413.7,
-              "r1d": -2.14,
-              "r1w": -3.45,
-              "r1m": -9.5,
-              "r3m": -14.16,
-              "r6m": -15.96
             }
           ]
         },
