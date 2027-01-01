@@ -1,25 +1,25 @@
 {
-  "updated_at": "01 Jan 2027, 04:05 PM ET",
+  "updated_at": "01 Jan 2027, 04:28 PM ET",
   "source": "US Market EOD (2026-12-31) \u2022 $20M+ 50D Vol",
   "market_status": "Closed (EOD)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
-    "stocks": 355,
-    "advancers": 62,
+    "stocks": 356,
+    "advancers": 63,
     "decliners": 292
   },
   "themes": [
     {
       "name": "Metals, Mining & Critical Minerals",
       "subtheme_count": 2,
-      "stock_count": 15,
-      "r1d": 1.69,
-      "r1w": -0.64,
-      "r1m": -0.47,
-      "r3m": -10.32,
-      "r6m": -5.88,
-      "advancers": 12,
+      "stock_count": 16,
+      "r1d": 1.66,
+      "r1w": -0.77,
+      "r1m": -0.58,
+      "r3m": -10.17,
+      "r6m": -4.99,
+      "advancers": 13,
       "decliners": 3,
       "leader": "FCX",
       "subthemes": [
@@ -138,13 +138,13 @@
         },
         {
           "name": "Gold & Silver Miners",
-          "count": 6,
+          "count": 7,
           "r1d": 1.21,
-          "r1w": -3.43,
-          "r1m": -4.27,
-          "r3m": -13.71,
-          "r6m": -7.39,
-          "advancers": 6,
+          "r1w": -3.31,
+          "r1m": -3.98,
+          "r3m": -12.89,
+          "r6m": -5.15,
+          "advancers": 7,
           "decliners": 0,
           "leader": "PAAS",
           "stocks": [
@@ -180,6 +180,17 @@
               "r1m": 3.73,
               "r3m": 0.93,
               "r6m": 16.51
+            },
+            {
+              "symbol": "AEM",
+              "price": 165.78,
+              "volume": 1152100,
+              "avg_dv_50d_m": 362.7,
+              "r1d": 1.18,
+              "r1w": -2.63,
+              "r1m": -2.26,
+              "r3m": -7.96,
+              "r6m": 8.27
             },
             {
               "symbol": "NEM",
