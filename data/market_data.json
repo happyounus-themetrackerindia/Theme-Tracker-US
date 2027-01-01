@@ -1,7 +1,7 @@
 {
-  "updated_at": "01 Jan 2027, 08:50 AM ET",
-  "source": "US Market EOD (2026-12-31) \u2022 $20M+ 50D Vol",
-  "market_status": "Closed (EOD)",
+  "updated_at": "01 Jan 2027, 09:37 AM ET",
+  "source": "10m Intraday \u2022 US Market Live ($20M+ 50D Vol)",
+  "market_status": "Live (NYSE/NASDAQ Open)",
   "summary": {
     "themes": 23,
     "subthemes": 52,
